@@ -333,9 +333,9 @@ internal abstract class NonCryptographicHashAlgorithm
     /// <exception cref="NotSupportedException">所有情况下均会抛出。</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     [Obsolete("Use GetCurrentHash() to retrieve the computed hash code.", true)]
-#pragma warning disable CS0809 // Obsolete member overrides non-obsolete member
+#pragma warning disable CS0809 // 已过时的成员重写了未过时的成员
     public override int GetHashCode()
-#pragma warning restore CS0809 // Obsolete member overrides non-obsolete member
+#pragma warning restore CS0809 // 已过时的成员重写了未过时的成员
     {
         throw new NotSupportedException("GetHashCode");
     }

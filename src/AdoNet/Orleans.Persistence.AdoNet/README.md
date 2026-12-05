@@ -38,18 +38,18 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure ADO.NET as grain storage
+            // 配置 ADO.NET 作为 Grain 存储
             .AddAdoNetGrainStorage(
                 name: "AdoNetStore",
                 configureOptions: options =>
                 {
                     options.Invariant = "Microsoft.Data.SqlClient";  // Or other providers like "MySql.Data.MySqlClient", "Npgsql", etc.
                     options.ConnectionString = "Server=localhost;Database=OrleansStorage;User Id=myUsername;******;";
-                    // Optional: Configure custom queries
+                    // 可选：配置自定义查询
                 });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -63,14 +63,14 @@ using System.Threading.Tasks;
 using Orleans;
 using Orleans.Runtime;
 
-// Define grain state class
+// 定义 Grain 状态类
 public class MyGrainState
 {
     public string Data { get; set; }
     public int Version { get; set; }
 }
 
-// Grain implementation that uses the ADO.NET storage
+// 使用 ADO.NET 存储的 Grain 实现
 public class MyGrain : Grain, IMyGrain, IGrainWithStringKey
 {
     private readonly IPersistentState<MyGrainState> _state;

@@ -95,9 +95,9 @@ namespace DefaultCluster.Tests.General
                 statsTasks.Add(grain.GetCallStats());  // 收集统计信息
             await Task.WhenAll(statsTasks);
 
-#pragma warning disable xUnit1031 // Do not use blocking task operations in test method
+#pragma warning disable xUnit1031 // 测试方法中请勿使用阻塞式任务操作
             var responsesPerSilo = statsTasks.Select(t => t.Result).GroupBy(s => s.Item2);
-#pragma warning restore xUnit1031 // Do not use blocking task operations in test method
+#pragma warning restore xUnit1031 // 测试方法中请勿使用阻塞式任务操作
             foreach (var siloGroup in responsesPerSilo)
             {
                 var silo = siloGroup.Key;

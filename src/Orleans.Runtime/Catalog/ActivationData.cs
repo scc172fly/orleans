@@ -70,9 +70,9 @@ internal sealed partial class ActivationData :
 
     // 表示此激活实例消息循环的任务。
     // 此字段只赋值、不读取，仅供调试使用（例如在内存转储中将循环任务与激活实例关联）。
-#pragma warning disable IDE0052 // Remove unread private members
+#pragma warning disable IDE0052 // 删除从未读取的私有成员
     private Task? _messageLoopTask;
-#pragma warning restore IDE0052 // Remove unread private members
+#pragma warning restore IDE0052 // 删除从未读取的私有成员
 
     private Activity? _activationActivity;
 
@@ -1874,7 +1874,7 @@ internal sealed partial class ActivationData :
         {
             ReceiveResponse(message);
         }
-        else // Request or OneWay
+        else // 请求或单向消息
         {
             ReceiveRequest(message);
         }

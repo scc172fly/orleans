@@ -29,14 +29,14 @@ using System;
 using System.Threading.Tasks;
 namespace ExampleGrains;
 
-// Define a grain interface
+// 定义 Grain 接口
 public interface IMyGrain : IGrainWithStringKey
 {
     Task<string> DoSomething();
 }
 
 
-// Create a client
+// 创建客户端
 var builder = Host.CreateApplicationBuilder(args)
     .UseOrleansClient(client =>
     {
@@ -46,15 +46,15 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IMyGrain>("my-grain-id");
 var result = await grain.DoSomething();
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Result: {result}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

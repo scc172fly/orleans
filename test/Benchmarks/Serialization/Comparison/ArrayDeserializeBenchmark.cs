@@ -11,7 +11,7 @@ using Orleans.Serialization;
 
 namespace Benchmarks.Serialization.Comparison;
 
-#pragma warning disable IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // 命名样式
 /// <summary>
 /// 比较 Orleans 与其他常用序列化器对数组类型的反序列化性能。
 /// </summary>
@@ -58,4 +58,4 @@ public class ArrayDeserializeBenchmark
     [Benchmark]
     public MyVector3[] OrleansDeserialize() => _orleansSerializer.Deserialize(_orleansPayload)!; // 初始化期间，使用 MyVector3 数组序列化生成有效载荷。
 }
-#pragma warning restore IDE1006 // Naming Styles
+#pragma warning restore IDE1006 // 命名样式

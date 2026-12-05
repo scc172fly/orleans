@@ -51,7 +51,7 @@ namespace Orleans.Runtime
         // [在 Metric API 中添加提示，用于提供直方图边界等信息]
         // https://github.com/dotnet/runtime/issues/63650
         // 已发送消息大小的直方图，从 0 开始按 2 的倍数划分。
-        // (1=2^0, 2=2^2, ... , 256=2^8, 512=2^9, 1024==2^10, ... , up to ... 2^30=1GB)
+        // (1=2^0, 2=2^2, ... , 256=2^8, 512=2^9, 1024==2^10, ... , 直到 2^30=1GB)
         internal readonly Histogram<int> MessageSentSizeHistogram;
         internal readonly Histogram<int> MessageReceivedSizeHistogram;
 

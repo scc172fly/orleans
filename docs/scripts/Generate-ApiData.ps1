@@ -1,8 +1,8 @@
 # Licensed to the .NET Foundation under one or more agreements.
 # The .NET Foundation licenses this file to you under the MIT license.
 #
-# Adapted from microsoft/aspire.dev's generate-package-json.ps1 at
-# 9aa68083af47da79b63bc15b80f44c1927bf9c08.
+# 改编自 microsoft/aspire.dev 在提交
+# 9aa68083af47da79b63bc15b80f44c1927bf9c08 中的 generate-package-json.ps1。
 
 #requires -Version 7.0
 

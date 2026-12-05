@@ -350,14 +350,14 @@ namespace DefaultCluster.Tests.General
             var grain = this.GrainFactory.GetGrain<ISimpleGenericGrain1<int>>(grainId++);
 
             // 显式使用 .Wait() 和 .Result，以确保客户端在这些情况下不会死锁。
-#pragma warning disable xUnit1031 // Do not use blocking task operations in test method
+#pragma warning disable xUnit1031 // 测试方法中请勿使用阻塞式任务操作
             grain.SetA(a).Wait(cancellationToken);
 
             grain.SetB(b).Wait(cancellationToken);
 
             Task<string> stringPromise = grain.GetAxB();
             Assert.Equal(expected, stringPromise.Result);
-#pragma warning restore xUnit1031 // Do not use blocking task operations in test method
+#pragma warning restore xUnit1031 // 测试方法中请勿使用阻塞式任务操作
         }
 
         [Fact]

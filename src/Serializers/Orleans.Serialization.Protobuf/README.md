@@ -30,11 +30,11 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Protobuf as a serializer
+            // 配置 Protobuf 作为序列化器
             .AddSerializer(serializerBuilder => serializerBuilder.AddProtobufSerializer());
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 

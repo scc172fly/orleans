@@ -215,7 +215,7 @@ internal readonly struct RingRange : IEquatable<RingRange>, ISpanFormattable, IC
             var (wrappedStart, wrappedEnd) = (wrapped.Start, wrapped.End);
 
             // 普通范围与环绕范围之间可能存在两个交集。
-            //         low         high
+            //         低值侧      高值侧
             // ...---NB====WE----WB====NE----...
 
             // 低值侧的交集。

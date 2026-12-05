@@ -29,7 +29,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Azure Storage Queues as a stream provider
+            // 配置 Azure 队列存储作为流提供程序
             .AddAzureQueueStreams(
                 name: "AzureQueueStreamProvider", 
                 b => b.ConfigureAzureQueue(ob => ob.Configure((options, dep) =>
@@ -39,7 +39,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 })));
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -47,14 +47,14 @@ await builder.RunAsync();
 
 ## 示例：在 Grain 中使用 Azure Storage 队列流
 ```csharp
-// Producer grain
+// 生产者 Grain
 public class ProducerGrain : Grain, IProducerGrain
 {
     private IAsyncStream<string> _stream;
 
     public override Task OnActivateAsync(CancellationToken cancellationToken)
     {
-        // Get a reference to a stream
+        // 获取流引用
         var streamProvider = GetStreamProvider("AzureQueueStreamProvider");
         _stream = streamProvider.GetStream<string>(Guid.NewGuid(), "MyStreamNamespace");
         
@@ -63,23 +63,23 @@ public class ProducerGrain : Grain, IProducerGrain
 
     public async Task SendMessage(string message)
     {
-        // Send a message to the stream
+        // 向流发送消息
         await _stream.OnNextAsync(message);
     }
 }
 
-// Consumer grain
+// 消费者 Grain
 public class ConsumerGrain : Grain, IConsumerGrain, IAsyncObserver<string>
 {
     private StreamSubscriptionHandle<string> _subscription;
 
     public override async Task OnActivateAsync(CancellationToken cancellationToken)
     {
-        // Get a reference to a stream
+        // 获取流引用
         var streamProvider = GetStreamProvider("AzureQueueStreamProvider");
         var stream = streamProvider.GetStream<string>(this.GetPrimaryKey(), "MyStreamNamespace");
         
-        // Subscribe to the stream
+        // 订阅流
         _subscription = await stream.SubscribeAsync(this);
         
         await base.OnActivateAsync(cancellationToken);

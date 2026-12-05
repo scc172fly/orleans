@@ -323,9 +323,9 @@ namespace Orleans.Runtime.Placement
             private readonly Dictionary<GrainId, GrainPlacementWorkItem> _inProgress = new();
             private readonly SingleWaiterAutoResetEvent _workSignal = new() { RunContinuationsAsynchronously = true };
             private readonly ILogger _logger;
-#pragma warning disable IDE0052 // Remove unread private members. Justification: retained for debugging purposes
+#pragma warning disable IDE0052 // 删除从未读取的私有成员。此处为调试保留。
             private readonly Task _processLoopTask;
-#pragma warning restore IDE0052 // Remove unread private members
+#pragma warning restore IDE0052 // 删除从未读取的私有成员
             private readonly Lock _lockObj = new();
             private readonly PlacementService _placementService;
             private readonly Func<ResilienceContext, PlacementContext, ValueTask<Outcome<SiloAddress>>> _executePlacementDelegate;

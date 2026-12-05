@@ -273,9 +273,9 @@ public static class HostingExtensions
                 sp.GetService<IOptionsMonitor<CosmosGrainStorageOptions>>()!.Get(name),
                 name));
         services.ConfigureNamedOptionForLogging<CosmosGrainStorageOptions>(name);
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
         services.TryAddSingleton<IPartitionKeyProvider, DefaultPartitionKeyProvider>();
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
         services.TryAddSingleton<DefaultDocumentIdProvider>();
         services.TryAddSingleton<IDocumentIdProvider>(sp => sp.GetRequiredService<DefaultDocumentIdProvider>());
         return services.AddGrainStorage(name, CosmosStorageFactory.Create);
@@ -293,7 +293,7 @@ public static class HostingExtensions
             return;
         }
 
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
         if (typeof(IPartitionKeyProvider).IsAssignableFrom(providerType))
         {
             services.AddKeyedSingleton(typeof(IPartitionKeyProvider), name, providerType);
@@ -308,6 +308,6 @@ public static class HostingExtensions
         throw new ArgumentException(
             $"Provider type {providerType} must implement {nameof(IDocumentIdProvider)} or {nameof(IPartitionKeyProvider)}.",
             nameof(providerType));
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
     }
 }

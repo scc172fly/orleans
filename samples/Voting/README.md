@@ -60,7 +60,7 @@ dotnet run -c Release -- --environment Development --urls http://localhost:5000
 由于该脚本不执行错误处理，最好在 **PowerShell** 终端中逐条执行以下步骤。
 
 ```azurecli
-# Choose some resource names. Note that some of these are globally unique across all of Azure, so you will need to change these values.
+# 选定资源名称。部分名称在整个 Azure 中必须全局唯一，因此需要替换这些值。
 $resourceGroup = "votingapp"
 $location = "westus"
 $clusterName = "votingapp"
@@ -68,22 +68,22 @@ $containerRegistry = "votingappacr"
 
 az login
 
-# Create a resource group
+# 创建资源组
 az group create --name $resourceGroup --location $location
 
-# Create an AKS cluster. This can take a few minutes
+# 创建 AKS 集群。此操作可能需要几分钟。
 az aks create --resource-group $resourceGroup --name $clusterName --node-count 3
 
-# If you haven't already, install the Kubernetes CLI
+# 如果尚未安装 Kubernetes CLI，请先安装
 az aks install-cli
 
-# Authenticate the Kubernetes CLI
+# 获取 Kubernetes CLI 的集群凭据
 az aks get-credentials --resource-group $resourceGroup --name $clusterName
 
-# Create an Azure Container Registry account and login to it
+# 创建 Azure 容器注册表账户并登录
 az acr create --name $containerRegistry --resource-group $resourceGroup --sku Standard
 
-# Create a service principal for the container registry and register it with Kubernetes as an image pulling secret
+# 为容器注册表创建服务主体，并在 Kubernetes 中将其注册为镜像拉取机密
 $acrId = $(az acr show --name $containerRegistry --query id --output tsv)
 $acrServicePrincipalName = "$($containerRegistry)-aks-service-principal"
 $acrSpPw = $(az ad sp create-for-rbac --name http://$acrServicePrincipalName --scopes $acrId --role acrpull --query password --output tsv)
@@ -155,14 +155,14 @@ spec:
       labels:
         app: votingapp
 
-        # The serviceId label is used to identify the service to Orleans
+        # Orleans 使用 serviceId 标签识别服务
         orleans/serviceId: votingapp
 
-        # The clusterId label is used to identify an instance of a cluster to Orleans.
-        # Typically, this will be the same value as serviceId or any fixed value.
-        # In cases where you are not using rolling deployments (for example, blue/green deployments),
-        # this value can allow for distinct clusters which do not communicate directly with each others,
-        # but which still share the same storage and other resources.
+        # Orleans 使用 clusterId 标签识别集群实例。
+        # 通常可使用与 serviceId 相同的值，也可以使用任意固定值。
+        # 如果采用蓝绿部署等非滚动部署方式，
+        # 可以通过此值区分彼此不直接通信、
+        # 但仍共享存储和其他资源的集群。
         orleans/clusterId: votingapp
     spec:
       containers:
@@ -175,7 +175,7 @@ spec:
           - containerPort: 11111
           - containerPort: 8888
           env:
-          # Configure settings to let Orleans know which cluster it belongs to and which pod it is running in
+          # 配置 Orleans 所属的集群及运行所在的 Pod
           - name: ORLEANS_SERVICE_ID
             valueFrom:
               fieldRef:
@@ -210,7 +210,7 @@ spec:
       maxSurge: 1
 
 ---
-# In order to be able to access the service from outside the cluster, we will need to add a Service object
+# 添加 Service 对象以便从集群外部访问服务
 apiVersion: v1
 kind: Service
 metadata:
@@ -227,7 +227,7 @@ spec:
   selector:
     app: votingapp
 
-# For RBAC-enabled clusters, the Kubernetes service account for the pods may also need to be granted the required access:
+# 对于启用 RBAC 的集群，可能还需要为 Pod 使用的 Kubernetes 服务账号授予所需权限：
 ---
 kind: Role
 apiVersion: rbac.authorization.k8s.io/v1

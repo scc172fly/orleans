@@ -60,15 +60,15 @@ namespace Orleans.Tests.SqlUtils
         /// <returns><see paramref="query"/> 的结果对象列表。</returns>
         /// <example>此方法使用反射读取结果并匹配参数。
         /// <code>
-        /// //This struct holds the return value in this example.
+        /// // 此结构体保存本示例的返回值。
         /// public struct Information
         /// {
         ///     public string TABLE_CATALOG { get; set; }
         ///     public string TABLE_NAME { get; set; }
         /// }
         ///
-        /// //Here reflection (<seealso cref="DbExtensions.ReflectionParameterProvider{T}(IDbCommand, T, IReadOnlyDictionary{string, string})"/>)
-        /// is used to match parameter names as well as to read back the results (<seealso cref="DbExtensions.ReflectionSelector{TResult}(IDataRecord)"/>).
+        /// // 此处使用反射（<seealso cref="DbExtensions.ReflectionParameterProvider{T}(IDbCommand, T, IReadOnlyDictionary{string, string})"/>)
+        /// 来匹配参数名称，也通过反射读取返回的结果（<seealso cref="DbExtensions.ReflectionSelector{TResult}(IDataRecord)"/>).
         /// var query = "SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = @tname;";
         /// IEnumerable&lt;Information&gt; informationData = await db.ReadAsync&lt;Information&gt;(query, new { tname = 200000 });
         /// </code>
@@ -110,8 +110,8 @@ namespace Orleans.Tests.SqlUtils
         /// <example>此方法使用反射为执行查询提供参数，
         /// 该查询仅在可获取受影响行数时读取该行数。
         /// <code>
-        /// //Here reflection (<seealso cref="DbExtensions.ReflectionParameterProvider{T}(IDbCommand, T, IReadOnlyDictionary{string, string})"/>)
-        /// is used to match parameter names as well as to read back the results (<seealso cref="DbExtensions.ReflectionSelector{TResult}(IDataRecord)"/>).
+        /// // 此处使用反射（<seealso cref="DbExtensions.ReflectionParameterProvider{T}(IDbCommand, T, IReadOnlyDictionary{string, string})"/>)
+        /// 来匹配参数名称，也通过反射读取返回的结果（<seealso cref="DbExtensions.ReflectionSelector{TResult}(IDataRecord)"/>).
         /// var query = "IF NOT EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = @tname) CREATE TABLE Test(Id INT PRIMARY KEY IDENTITY(1, 1) NOT NULL);"
         /// await db.ExecuteAsync(query, new { tname = "test_table" });
         /// </code>

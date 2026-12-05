@@ -31,7 +31,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Azure Event Hubs as a stream provider
+            // 配置 Azure 事件中心作为流提供程序
             .AddEventHubStreams(
                 "EventHubStreamProvider",
                 configurator => 
@@ -51,7 +51,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -89,13 +89,13 @@ siloBuilder
 ## 示例：在 Grain 中使用 Event Hubs 流
 
 ```csharp
-// Grain interface
+// Grain 接口
 public interface IStreamProcessingGrain : IGrainWithGuidKey
 {
     Task StartProcessing();
 }
 
-// Grain implementation
+// Grain 实现
 public class StreamProcessingGrain : Grain, IStreamProcessingGrain
 {
     private IStreamProvider _streamProvider;
@@ -104,10 +104,10 @@ public class StreamProcessingGrain : Grain, IStreamProcessingGrain
 
     public override async Task OnActivateAsync(CancellationToken cancellationToken)
     {
-        // Get the stream provider
+        // 获取流提供程序
         _streamProvider = GetStreamProvider("EventHubStreamProvider");
         
-        // Get a reference to a specific stream
+        // 获取指定流的引用
         _stream = _streamProvider.GetStream<MyEvent>(this.GetPrimaryKey(), "MyStreamNamespace");
         
         await base.OnActivateAsync(cancellationToken);
@@ -115,7 +115,7 @@ public class StreamProcessingGrain : Grain, IStreamProcessingGrain
 
     public async Task StartProcessing()
     {
-        // Subscribe to the stream to process events
+        // 订阅流以处理事件
         _subscription = await _stream.SubscribeAsync(OnNextAsync);
     }
 
@@ -125,14 +125,14 @@ public class StreamProcessingGrain : Grain, IStreamProcessingGrain
         return Task.CompletedTask;
     }
 
-    // Produce an event to the stream
+    // 向流发送事件
     public Task SendEvent(MyEvent evt)
     {
         return _stream.OnNextAsync(evt);
     }
 }
 
-// Event class
+// 事件类
 
 public class MyEvent
 {

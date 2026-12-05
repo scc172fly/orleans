@@ -29,7 +29,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure DynamoDB as grain storage
+            // 配置 DynamoDB 作为 Grain 存储
             .AddDynamoDBGrainStorage(
                 name: "dynamoStore",
                 configureOptions: options =>
@@ -41,7 +41,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -65,7 +65,7 @@ await builder.RunAsync();
 
 ## 示例 - 在 Grain 中使用 Grain 存储
 ```csharp
-// Define grain state class
+// 定义 Grain 状态类
 
 public class MyGrainState
 {
@@ -73,7 +73,7 @@ public class MyGrainState
     public int Version { get; set; }
 }
 
-// Grain implementation that uses the DynamoDB storage
+// 使用 DynamoDB 存储的 Grain 实现
 public class MyGrain : Grain, IMyGrain, IGrainWithStringKey
 {
     private readonly IPersistentState<MyGrainState> _state;

@@ -281,7 +281,7 @@ namespace Orleans.Runtime
                 //if (message.Direction.Equals(Message.Directions.Response) && message.Result.Equals(Message.ResponseTypes.Success))
                 //{
                 //    ActivationAddress sender = message.SendingAddress;
-                //    // just make sure address we are about to cache is OK and cachable.
+                //    // 确认即将缓存的地址有效且可缓存。
                 //    if (sender.IsComplete && !sender.Grain.IsClient && !sender.Grain.IsSystemTargetType && !sender.Activation.IsSystemTargetType)
                 //    {
                 //        directory.AddCacheEntry(sender);

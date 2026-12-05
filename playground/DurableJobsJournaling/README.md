@@ -27,7 +27,7 @@ CLI：
 ```powershell
 dotnet run --project playground\DurableJobsJournaling\DurableJobsJournaling.AppHost
 
-# To select Table journaling on the emulator:
+# 在模拟器中选择 Table 日志记录时使用：
 $env:Playground__Storage__Provider = 'AzuriteTable'
 dotnet run --project playground\DurableJobsJournaling\DurableJobsJournaling.AppHost
 ```

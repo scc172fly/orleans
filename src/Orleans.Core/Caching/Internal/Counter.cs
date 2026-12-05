@@ -12,7 +12,7 @@ namespace Orleans.Caching.Internal;
 /// 线程安全的计数器，适用于多个并发线程的高吞吐量计数。
 /// </summary>
 /// 基于 Doug Lea 的 LongAdder 类。
-// Derived from BitFaster.Caching by Alex Peck
+// 改编自 Alex Peck 编写的 BitFaster.Caching
 // https://github.com/bitfaster/BitFaster.Caching/blob/5b2d64a1afcc251787fbe231c6967a62820fc93c/BitFaster.Caching/Counters/Counter.cs
 internal sealed class Counter : Striped64
 {

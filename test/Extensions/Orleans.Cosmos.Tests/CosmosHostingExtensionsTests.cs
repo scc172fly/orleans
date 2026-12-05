@@ -86,7 +86,7 @@ public class CosmosHostingExtensionsTests
         Assert.Equal($"Connection string '{connectionName}' was not found.", exception.Message);
     }
 
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
     [Fact]
     public void AddCosmosGrainStorage_LegacyPartitionKeyProvidersAreRegisteredByKey()
     {
@@ -126,7 +126,7 @@ public class CosmosHostingExtensionsTests
         Assert.Equal("service__type_key", identifiers.DocumentId);
     }
 
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
 
     [Fact]
     public void AddCosmosGrainStorage_GenericConfigureOptions_NullBuilder_ThrowsArgumentNullException()
@@ -266,7 +266,7 @@ public class CosmosHostingExtensionsTests
         public IConfiguration Configuration { get; } = new ConfigurationBuilder().Build();
     }
 
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
     private sealed class FirstPartitionKeyProvider : IPartitionKeyProvider
     {
         public ValueTask<string> GetPartitionKey(string grainType, GrainId grainId) => new("first");
@@ -276,5 +276,5 @@ public class CosmosHostingExtensionsTests
     {
         public ValueTask<string> GetPartitionKey(string grainType, GrainId grainId) => new("second");
     }
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
 }

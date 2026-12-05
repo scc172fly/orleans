@@ -30,7 +30,7 @@ using Orleans.Configuration;
 using System;
 using System.Threading.Tasks;
 
-// Define a grain interface
+// 定义 Grain 接口
 namespace MyGrainNamespace;
 
 public interface IHelloGrain : IGrainWithStringKey
@@ -38,7 +38,7 @@ public interface IHelloGrain : IGrainWithStringKey
     Task<string> SayHello(string greeting);
 }
 
-// Implement the grain interface
+// 实现 Grain 接口
 public class HelloGrain : Grain, IHelloGrain
 {
     public Task<string> SayHello(string greeting)
@@ -47,7 +47,7 @@ public class HelloGrain : Grain, IHelloGrain
     }
 }
 
-// Create a client
+// 创建客户端
 var builder = Host.CreateApplicationBuilder(args)
     .UseOrleansClient(client =>
     {
@@ -57,14 +57,14 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var grain = host.Services.GetRequiredService<IClusterClient>().GetGrain<IHelloGrain>("grain-id");
 var response = await grain.SayHello("Hello from client!");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

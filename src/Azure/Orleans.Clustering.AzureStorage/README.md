@@ -28,13 +28,13 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
 
-// Define a grain interface
+// 定义 Grain 接口
 public interface IHelloGrain : IGrainWithStringKey
 {
     Task<string> SayHello(string greeting);
 }
 
-// Implement the grain interface
+// 实现 Grain 接口
 public class HelloGrain : Grain, IHelloGrain
 {
     public Task<string> SayHello(string greeting)
@@ -47,7 +47,7 @@ var builder = Host.CreateApplicationBuilder(args)
     .UseOrleans(siloBuilder =>
     {
         siloBuilder
-            // Configure Azure Table Storage for clustering
+            // 配置 Azure 表存储以支持集群
             .UseAzureStorageClustering(options =>
             {
                 options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
@@ -58,15 +58,15 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("World");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -83,7 +83,7 @@ using System;
 using System.Threading.Tasks;
 namespace ExampleGrains;
 
-// Define a grain interface
+// 定义 Grain 接口
 public interface IHelloGrain : IGrainWithStringKey
 {
     Task<string> SayHello(string greeting);
@@ -93,7 +93,7 @@ var clientBuilder = Host.CreateApplicationBuilder(args)
     .UseOrleansClient(clientBuilder =>
     {
         clientBuilder
-            // Configure the client to use Azure Storage for clustering
+            // 配置客户端使用 Azure 存储进行集群通信
             .UseAzureStorageClustering(options =>
             {
                 options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
@@ -105,14 +105,14 @@ var host = clientBuilder.Build();
 await host.StartAsync();
 var client = host.Services.GetRequiredService<IClusterClient>();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("World");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

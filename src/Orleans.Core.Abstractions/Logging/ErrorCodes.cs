@@ -1400,7 +1400,7 @@ namespace Orleans
         TimerBase = Runtime + 1400,
         /// <summary>标识 <c>TimerChangeError</c> 日志事件。</summary>
         TimerChangeError = PerfCounterTimerError, // 为保持向后兼容性
-        //TimerCallbackError                    = Runtime_Error_100306, // Backward compatability
+        //TimerCallbackError                    = Runtime_Error_100306, // 向后兼容
         /// <summary>标识 <c>TimerCallbackError</c> 日志事件。</summary>
         TimerCallbackError = Runtime_Error_100037, // 为保持向后兼容性
         /// <summary>标识 <c>TimerDisposeError</c> 日志事件。</summary>

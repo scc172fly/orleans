@@ -21,13 +21,13 @@ dotnet add package Microsoft.Orleans.Sdk
 ## 示例 - 创建 Grain 接口与实现
 
 ```csharp
-// Define a grain interface
+// 定义 Grain 接口
 public interface IHelloGrain : IGrainWithStringKey
 {
     Task<string> SayHello(string greeting);
 }
 
-// Implement the grain interface
+// 实现 Grain 接口
 public class HelloGrain : Grain, IHelloGrain
 {
     public Task<string> SayHello(string greeting)
@@ -50,7 +50,7 @@ using System;
 using System.Threading.Tasks;
 namespace ExampleGrains;
 
-// Create the host
+// 创建宿主
 var builder = Host.CreateApplicationBuilder(args)
     .UseOrleans(siloBuilder =>
     {
@@ -58,19 +58,19 @@ var builder = Host.CreateApplicationBuilder(args)
             .UseLocalhostClustering();
     });
 
-// Start the host
+// 启动宿主
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("World");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

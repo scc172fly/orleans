@@ -134,26 +134,26 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Azure Storage as a journaling provider
+            // 配置 Azure 存储作为日志提供程序
             .AddAzureBlobJournalStorage(optionsBuilder =>
             {
                 optionsBuilder.Configure((options, serviceProvider) => options.BlobServiceClient = serviceProvider.GetRequiredService<BlobServiceClient>());
             })
-            // JSON Lines is the default journaling format. Register metadata for all journaled payload types.
+            // 默认日志格式为 JSON Lines。为所有写入日志的负载类型注册元数据。
             .UseJsonJournalFormat(JournalJsonContext.Default);
     });
 
 var host = await builder.StartAsync();
 
-// Get a reference to the grain
+// 获取 Grain 引用
 var shoppingCart = host.Services.GetRequiredService<IGrainFactory>()
     .GetGrain<IShoppingCartGrain>("user1-cart");
 
-// Use the grain
+// 使用 Grain
 await shoppingCart.UpdateItem("apple", 5, 0);
 await shoppingCart.UpdateItem("banana", 3, 1);
 
-// Get and print the cart contents
+// 获取并输出购物车内容
 var (contents, version) = await shoppingCart.GetCart();
 Console.WriteLine($"Shopping cart (version {version}):");
 foreach (var item in contents)
@@ -161,7 +161,7 @@ foreach (var item in contents)
     Console.WriteLine($"- {item.Key}: {item.Value}");
 }
 
-// Wait for the application to terminate
+// 等待应用退出
 await host.WaitForShutdownAsync();
 ```
 
@@ -193,7 +193,7 @@ public class ShoppingCartGrain(
     {
         if (_version.Value != version)
         {
-            // Conflict
+            // 冲突
             return (false, _version.Value);
         }
 
@@ -218,7 +218,7 @@ public class ShoppingCartGrain(
     {
         if (_version.Value != version)
         {
-            // Conflict
+            // 冲突
             return (false, _version.Value);
         }
 

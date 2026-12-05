@@ -15,7 +15,7 @@ namespace Orleans.Runtime.Utilities;
 /// 写入性能会随并发线程数量线性扩展。
 /// </summary>
 /// <remarks>
-/// Derived from BitFaster.Caching by Alex Peck: https://github.com/bitfaster/BitFaster.Caching/blob/275b9b072c0218e20f549b769cd183df1374e2ee/BitFaster.Caching/Buffers/StripedMpscBuffer.cs
+/// 改编自 Alex Peck 编写的 BitFaster.Caching： https://github.com/bitfaster/BitFaster.Caching/blob/275b9b072c0218e20f549b769cd183df1374e2ee/BitFaster.Caching/Buffers/StripedMpscBuffer.cs
 /// </remarks>
 [DebuggerDisplay("Count = {Count}/{Capacity}")]
 internal sealed class StripedMpscBuffer<T> where T : class
@@ -138,7 +138,7 @@ internal sealed class StripedMpscBuffer<T> where T : class
 /// 提供多生产者、单消费者的线程安全环形缓冲区。当缓冲区已满时，
 /// TryAdd 失败并返回 false。当缓冲区为空时，TryTake 失败并返回 false。
 /// </summary>
-/// Based on the BoundedBuffer class in the Caffeine library by ben.manes@gmail.com (Ben Manes).
+/// 基于 Ben Manes（ben.manes@gmail.com）编写的 Caffeine 库中的 BoundedBuffer 类。
 [DebuggerDisplay("Count = {Count}/{Capacity}")]
 internal sealed class MpscBoundedBuffer<T> where T : class
 {

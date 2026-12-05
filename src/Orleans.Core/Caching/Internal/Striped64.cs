@@ -77,7 +77,7 @@ namespace Orleans.Caching.Internal;
 /// 维护一个延迟初始化的表，其中包含以原子方式更新的变量，另有一个额外的
 /// “base”字段。表大小为 2 的幂。索引使用线程 ID 与掩码计算得到。
 /// </summary>
-// Derived from BitFaster.Caching by Alex Peck
+// 改编自 Alex Peck 编写的 BitFaster.Caching
 // https://github.com/bitfaster/BitFaster.Caching/blob/5b2d64a1afcc251787fbe231c6967a62820fc93c/BitFaster.Caching/Counters/Striped64.cs
 [ExcludeFromCodeCoverage]
 internal abstract class Striped64

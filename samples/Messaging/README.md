@@ -21,7 +21,7 @@
 
 ```powershell
 pwsh .\samples\Build-Samples.ps1 -SkipExternalAssets
-# Or run Validate-Samples.ps1 to perform policy checks and the complete build.
+# 也可以运行 Validate-Samples.ps1，执行规则检查和完整构建。
 dotnet run --project .\samples\Messaging\Messaging.csproj --configuration Release --no-build
 ```
 

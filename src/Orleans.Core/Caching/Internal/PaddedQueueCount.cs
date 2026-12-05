@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace Orleans.Caching.Internal;
 
-// Derived from BitFaster.Caching by Alex Peck
+// 改编自 Alex Peck 编写的 BitFaster.Caching
 // https://github.com/bitfaster/BitFaster.Caching/blob/5b2d64a1afcc251787fbe231c6967a62820fc93c/BitFaster.Caching/Lru/PaddedQueueCount.cs
 [DebuggerDisplay("Hot = {Hot}, Warm = {Warm}, Cold = {Cold}")]
 [StructLayout(LayoutKind.Explicit, Size = 4 * Padding.CACHE_LINE_SIZE)] // 字段之前、之间及之后的填充。

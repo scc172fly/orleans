@@ -133,7 +133,7 @@ var reserved = await lines.Select(line => Catalog(line.ProductId).ReserveAsync(O
 结果（例如任务观察到请求后返回的结果）就是组合器的结果：
 
 ```csharp
-// The authorization runs as authorize/0 and its timeout as authorize/1.
+// 授权操作以 authorize/0 运行，超时操作以 authorize/1 运行。
 var payment = await Payments.AuthorizeAsync(order.Total).WaitAsync(TimeSpan.FromMinutes(2)).WithId("authorize");
 ```
 

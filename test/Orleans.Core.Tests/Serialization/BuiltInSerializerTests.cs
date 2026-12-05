@@ -277,13 +277,13 @@ namespace UnitTests.Serialization
             Assert.IsAssignableFrom(source1.GetType(), deserialized); //带比较器的字符串哈希集合在序列化往返后的类型错误
             var result = (deserialized as HashSet<string>)!;
             Assert.Equal(source1.Count, result.Count); //带比较器的字符串哈希集合在序列化往返后的元素数量错误
-#pragma warning disable xUnit2017 // Do not use Contains() to check if a value exists in a collection
+#pragma warning disable xUnit2017 // 请勿使用 Contains() 断言集合中存在某个值
             foreach (var key in source1)
             {
                 Assert.True(result.Contains(key)); //带比较器的字符串哈希集合在序列化往返后缺少键
             }
             Assert.True(result.Contains("One")); //带比较器的字符串哈希集合在序列化往返后的比较器错误
-#pragma warning restore xUnit2017 // Do not use Contains() to check if a value exists in a collection
+#pragma warning restore xUnit2017 // 请勿使用 Contains() 断言集合中存在某个值
         }
 
         [TestSuite("Functional")]
@@ -341,13 +341,13 @@ namespace UnitTests.Serialization
             Assert.IsAssignableFrom(source1.GetType(), deserialized); //带比较器的字符串有序集合在序列化往返后的类型错误
             var result = (SortedSet<string>)deserialized;
             Assert.Equal(source1.Count, result.Count); //带比较器的字符串有序集合在序列化往返后的元素数量错误
-#pragma warning disable xUnit2017 // Do not use Contains() to check if a value exists in a collection
+#pragma warning disable xUnit2017 // 请勿使用 Contains() 断言集合中存在某个值
             foreach (var key in source1)
             {
                 Assert.True(result.Contains(key)); //带比较器的字符串有序集合在序列化往返后缺少键
             }
             Assert.True(result.Contains("One")); //带比较器的字符串有序集合在序列化往返后的比较器错误
-#pragma warning restore xUnit2017 // Do not use Contains() to check if a value exists in a collection
+#pragma warning restore xUnit2017 // 请勿使用 Contains() 断言集合中存在某个值
         }
 
         [TestSuite("Functional")]

@@ -85,9 +85,9 @@ namespace Orleans.Timers.Internal
         // ReSharper disable once StaticMemberInGenericType
         private static readonly object AllQueuesLock = new object();
 
-#pragma warning disable IDE0052 // Remove unread private members
+#pragma warning disable IDE0052 // 删除从未读取的私有成员
         private static readonly Timer QueueChecker;
-#pragma warning restore IDE0052 // Remove unread private members
+#pragma warning restore IDE0052 // 删除从未读取的私有成员
 
         /// <summary>
         /// 所有线程本地定时器队列的集合。

@@ -29,7 +29,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Azure Table Storage as reminder storage
+            // 配置 Azure 表存储作为提醒存储
             .UseAzureTableReminderService(options =>
             {
                 options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
@@ -37,7 +37,7 @@ var builder = Host.CreateApplicationBuilder(args)
             });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -59,7 +59,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
     {
         _reminderName = reminderName;
         
-        // Register a persistent reminder
+        // 注册持久化提醒
         await RegisterOrUpdateReminder(
             reminderName,
             TimeSpan.FromMinutes(2),  // Time to delay before the first tick (must be > 1 minute)
@@ -68,7 +68,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
 
     public async Task StopReminder()
     {
-        // Find and unregister the reminder
+        // 查找并取消注册提醒
         var reminder = await GetReminder(_reminderName);
         if (reminder != null)
         {
@@ -78,7 +78,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
 
     public Task ReceiveReminder(string reminderName, TickStatus status)
     {
-        // This method is called when the reminder ticks
+        // 提醒触发时调用此方法
         Console.WriteLine($"Reminder {reminderName} triggered at {DateTime.UtcNow}. Status: {status}");
         return Task.CompletedTask;
     }

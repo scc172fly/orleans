@@ -74,7 +74,7 @@ public class DateTimeOffsetCopierTests(ITestOutputHelper output) : CopierTester<
 TestKit 提供多种用于测试序列化的实用程序，使你能够专注于测试特定的序列化组件：
 
 ```csharp
-// Using a specific serializer
+// 使用指定的序列化器
 var specificSerializer = services.GetRequiredService<Serializer<MyCustomType>>();
 byte[] bytes = specificSerializer.SerializeToArray(original);
 var deserialized = specificSerializer.Deserialize(bytes);

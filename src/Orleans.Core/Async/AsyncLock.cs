@@ -27,7 +27,7 @@ namespace Orleans
     ///     private AsyncLock _initLock = new AsyncLock();
     ///     public async Task&lt;int> WorkUnderLock()
     ///     {
-    ///             using (await _initLock.LockAsync()) // analogous to lock(_initLock)
+    ///             using (await _initLock.LockAsync()) // 作用类似于 lock(_initLock)
     ///             {
     ///                  return await DoSomeWork();
     ///             }

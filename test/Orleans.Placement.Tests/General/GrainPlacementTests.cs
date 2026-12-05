@@ -59,7 +59,7 @@ namespace UnitTests.General
         //                    PreferLocalPlacementTestGrainFactory.GetGrain((long)n)).ToList();
         //    var preferLocalGrainPlaces = preferLocalGrain.Select(g => g.GetRuntimeInstanceId().Result).ToList();
 
-        //    // check that every "prefer local grain" was placed on the same silo with its requesting random grain
+        //    // 检查每个采用本地优先放置的 Grain 是否与发出请求的随机放置 Grain 位于同一 Silo
         //    foreach (int key in Enumerable.Range(0, numGrains))
         //    {
         //        string preferLocal = preferLocalGrainPlaces.ElementAt(key);

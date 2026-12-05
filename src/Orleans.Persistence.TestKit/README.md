@@ -51,10 +51,10 @@ public class MyStorageTestFixture : GrainStorageTestFixture, IAsyncLifetime
 
     protected override void ConfigureSilo(ISiloBuilder siloBuilder)
     {
-        // Configure your custom storage provider
+        // 配置自定义存储提供程序
         siloBuilder.AddMyCustomGrainStorage("MyStorage", options =>
         {
-            // Configure options
+            // 配置选项
         });
     }
 }
@@ -273,7 +273,7 @@ using Orleans.Persistence.TestKit;
 using Orleans.Hosting;
 using Xunit;
 
-// Fixture
+// 测试夹具
 public class MemoryStorageTestFixture : GrainStorageTestFixture, IAsyncLifetime
 {
     protected override string StorageProviderName => "MemoryStore";
@@ -284,7 +284,7 @@ public class MemoryStorageTestFixture : GrainStorageTestFixture, IAsyncLifetime
     }
 }
 
-// Tests
+// 测试
 public class MemoryStorageTests : GrainStorageTestRunner, IClassFixture<MemoryStorageTestFixture>
 {
     public MemoryStorageTests(MemoryStorageTestFixture fixture) : base(fixture.Storage)

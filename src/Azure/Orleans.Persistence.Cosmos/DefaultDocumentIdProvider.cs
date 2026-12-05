@@ -9,9 +9,9 @@ public sealed class DefaultDocumentIdProvider : IDocumentIdProvider
 {
     private const string KEY_STRING_SEPARATOR = "__";
     private readonly ClusterOptions _options;
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
     private readonly IPartitionKeyProvider? _partitionKeyProvider;
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
     internal bool HasCustomPartitionKeyProvider => _partitionKeyProvider is not null;
 
     /// <summary>
@@ -28,13 +28,13 @@ public sealed class DefaultDocumentIdProvider : IDocumentIdProvider
         _options = options.Value;
     }
 
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
     internal DefaultDocumentIdProvider(IOptions<ClusterOptions> options, IPartitionKeyProvider partitionKeyProvider)
         : this(options)
     {
         _partitionKeyProvider = partitionKeyProvider;
     }
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
 
     /// <inheritdoc/>
     public ValueTask<(string DocumentId, string PartitionKey)> GetDocumentIdentifiers(string grainType, GrainId grainId)
@@ -74,9 +74,9 @@ public sealed class DefaultDocumentIdProvider : IDocumentIdProvider
 
     private async ValueTask<(string DocumentId, string PartitionKey)> GetDocumentIdentifiers(string documentId, string grainType, GrainId grainId)
     {
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
         var partitionKey = await _partitionKeyProvider!.GetPartitionKey(grainType, grainId);
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
         return (documentId, partitionKey);
     }
 }

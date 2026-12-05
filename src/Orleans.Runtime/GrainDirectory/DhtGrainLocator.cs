@@ -84,9 +84,9 @@ namespace Orleans.Runtime.GrainDirectory
             private readonly IGrainContext _grainContext;
             private readonly UnregistrationCause _cause;
             private readonly Channel<(TaskCompletionSource<bool> tcs, GrainAddress address)> _queue;
-#pragma warning disable IDE0052 // Remove unread private members
+#pragma warning disable IDE0052 // 删除从未读取的私有成员
             private readonly Task _runTask;
-#pragma warning restore IDE0052 // Remove unread private members
+#pragma warning restore IDE0052 // 删除从未读取的私有成员
 
             public BatchedDeregistrationWorker(
                 ILocalGrainDirectory localGrainDirectory,

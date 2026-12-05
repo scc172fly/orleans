@@ -30,7 +30,7 @@ var builder = Host.CreateApplicationBuilder(args)
     .UseOrleans(siloBuilder =>
     {
         siloBuilder
-            // Configure Redis as the membership provider
+            // 配置 Redis 作为成员资格提供程序
             .UseRedisClustering(options =>
             {
                 options.ConnectionString = "localhost:6379";
@@ -41,15 +41,15 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("Redis");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -68,7 +68,7 @@ var clientBuilder = Host.CreateApplicationBuilder(args)
     .UseOrleansClient(builder =>
     {
         builder
-            // Configure Redis as the gateway provider
+            // 配置 Redis 作为网关提供程序
             .UseRedisGatewayListProvider(options =>
             {
                 options.ConnectionString = "localhost:6379";
@@ -80,14 +80,14 @@ var host = clientBuilder.Build();
 await host.StartAsync();
 var client = host.Services.GetRequiredService<IClusterClient>();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("Redis Client");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -153,19 +153,19 @@ using Microsoft.Extensions.DependencyInjection;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-// Add service defaults (Aspire configurations)
+// 添加服务默认设置（Aspire 配置）
 builder.AddServiceDefaults();
 
-// Add Redis via Aspire client integration
+// 通过 Aspire 客户端集成添加 Redis
 builder.AddKeyedRedisClient("redis");
 
-// Add Orleans
+// 添加 Orleans
 builder.UseOrleans();
 
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("Aspire Redis");
@@ -176,7 +176,7 @@ await host.WaitForShutdownAsync();
 
 本示例假定 AppHost 项目已按以下方式配置 Redis：
 ```csharp
-// In your AppHost/Program.cs
+// 在 AppHost/Program.cs 中
 var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("redis");

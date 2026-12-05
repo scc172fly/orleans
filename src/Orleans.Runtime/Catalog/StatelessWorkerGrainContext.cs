@@ -22,7 +22,7 @@ internal partial class StatelessWorkerGrainContext : IGrainContext, IAsyncDispos
     private readonly SingleWaiterAutoResetEvent _workSignal = new() { RunContinuationsAsynchronously = false };
     private readonly TaskCompletionSource _disposalTask = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-#pragma warning disable IDE0052 // Remove unread private members
+#pragma warning disable IDE0052 // 删除从未读取的私有成员
     /// <summary>
     /// <see cref="Task"/> 表示对 <see cref="RunMessageLoop"/> 的调用。
     /// 此字段仅写入一次，除此之外从不访问。保留它是为了
@@ -30,7 +30,7 @@ internal partial class StatelessWorkerGrainContext : IGrainContext, IAsyncDispos
     /// 可能有用。
     /// </summary>
     private readonly Task _messageLoopTask;
-#pragma warning restore IDE0052 // Remove unread private members
+#pragma warning restore IDE0052 // 删除从未读取的私有成员
 
     private bool _terminated;
 

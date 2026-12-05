@@ -30,22 +30,22 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure NATS JetStream as a stream provider
+            // 配置 NATS JetStream 作为流提供程序
             .AddNatsStreams(
                 "NatsStreamProvider",
                 options =>
                 {
                     options.StreamName = "orleans-stream";
-                    // Optional: Configure NATS client options
+                    // 可选：配置 NATS 客户端选项
                     // options.NatsClientOptions = new NatsOpts { Url = "nats://localhost:4222" };
-                    // Optional: Configure batch size (default: 100)
+                    // 可选：配置批大小（默认为 100）
                     // options.BatchSize = 100;
-                    // Optional: Configure partition count (default: 8)
+                    // 可选：配置分区数（默认为 8）
                     // options.PartitionCount = 8;
                 });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -81,14 +81,14 @@ await builder.RunAsync();
 using Orleans;
 using Orleans.Streams;
 
-// Grain interface
+// Grain 接口
 public interface IStreamProcessingGrain : IGrainWithGuidKey
 {
     Task StartProcessing();
     Task SendEvent(MyEvent evt);
 }
 
-// Grain implementation
+// Grain 实现
 public class StreamProcessingGrain : Grain, IStreamProcessingGrain
 {
     private IStreamProvider _streamProvider;
@@ -97,10 +97,10 @@ public class StreamProcessingGrain : Grain, IStreamProcessingGrain
 
     public override async Task OnActivateAsync(CancellationToken cancellationToken)
     {
-        // Get the stream provider
+        // 获取流提供程序
         _streamProvider = this.GetStreamProvider("NatsStreamProvider");
         
-        // Get a reference to a specific stream
+        // 获取指定流的引用
         _stream = _streamProvider.GetStream<MyEvent>(
             StreamId.Create("MyStreamNamespace", this.GetPrimaryKey()));
         
@@ -109,7 +109,7 @@ public class StreamProcessingGrain : Grain, IStreamProcessingGrain
 
     public async Task StartProcessing()
     {
-        // Subscribe to the stream to process events
+        // 订阅流以处理事件
         _subscription = await _stream.SubscribeAsync(OnNextAsync);
     }
 
@@ -119,14 +119,14 @@ public class StreamProcessingGrain : Grain, IStreamProcessingGrain
         return Task.CompletedTask;
     }
 
-    // Produce an event to the stream
+    // 向流发送事件
     public Task SendEvent(MyEvent evt)
     {
         return _stream.OnNextAsync(evt);
     }
 }
 
-// Event class
+// 事件类
 public class MyEvent
 {
     public string Data { get; set; }

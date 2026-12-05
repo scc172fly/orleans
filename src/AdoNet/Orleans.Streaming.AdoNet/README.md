@@ -19,13 +19,13 @@ dotnet add package Microsoft.Orleans.Streaming.AdoNet
 还需要为所用数据库安装相应的 ADO.NET 提供程序：
 
 ```shell
-# For SQL Server
+# 适用于 SQL Server
 dotnet add package Microsoft.Data.SqlClient
 
-# For MySQL
+# 适用于 MySQL
 dotnet add package MySql.Data
 
-# For PostgreSQL
+# 适用于 PostgreSQL
 dotnet add package Npgsql
 ```
 
@@ -42,7 +42,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure ADO.NET as a stream provider
+            // 配置 ADO.NET 作为流提供程序
             .AddAdoNetStreams(
                 name: "AdoNetStreamProvider",
                 configureOptions: options =>
@@ -52,7 +52,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -60,14 +60,14 @@ await builder.RunAsync();
 
 ## 示例 - 在 Grain 中使用 ADO.NET 流
 ```csharp
-// Producer grain
+// 生产者 Grain
 public class ProducerGrain : Grain, IProducerGrain
 {
     private IAsyncStream<string> _stream;
 
     public override Task OnActivateAsync(CancellationToken cancellationToken)
     {
-        // Get a reference to a stream
+        // 获取流引用
         var streamProvider = GetStreamProvider("AdoNetStreamProvider");
         _stream = streamProvider.GetStream<string>(Guid.NewGuid(), "MyStreamNamespace");
 
@@ -76,23 +76,23 @@ public class ProducerGrain : Grain, IProducerGrain
 
     public async Task SendMessage(string message)
     {
-        // Send a message to the stream
+        // 向流发送消息
         await _stream.OnNextAsync(message);
     }
 }
 
-// Consumer grain
+// 消费者 Grain
 public class ConsumerGrain : Grain, IConsumerGrain, IAsyncObserver<string>
 {
     private StreamSubscriptionHandle<string> _subscription;
 
     public override async Task OnActivateAsync(CancellationToken cancellationToken)
     {
-        // Get a reference to a stream
+        // 获取流引用
         var streamProvider = GetStreamProvider("AdoNetStreamProvider");
         var stream = streamProvider.GetStream<string>(this.GetPrimaryKey(), "MyStreamNamespace");
 
-        // Subscribe to the stream
+        // 订阅流
         _subscription = await stream.SubscribeAsync(this);
 
         await base.OnActivateAsync(cancellationToken);

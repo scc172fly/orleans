@@ -1382,7 +1382,7 @@ namespace UnitTests.StorageTests
                 Assert.IsAssignableFrom(expectedException ?? typeof(StorageProviderInjectedError), baseException);
                 //if (exc is StorageProviderInjectedError)
                 //{
-                //     //Expected error
+                //     // 预期错误
                 //}
                 //else
                 //{

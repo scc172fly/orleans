@@ -196,9 +196,9 @@ namespace DefaultCluster.Tests.General
                 // 注意，此方法故意使用 Task.Result。
                 int res = await Task.Run(() =>
                 {
-#pragma warning disable xUnit1031 // Do not use blocking task operations in test method
+#pragma warning disable xUnit1031 // 测试方法中请勿使用阻塞式任务操作
                     return grain.BlockingCallTimeoutAsync(delay25).Result;
-#pragma warning restore xUnit1031 // Do not use blocking task operations in test method
+#pragma warning restore xUnit1031 // 测试方法中请勿使用阻塞式任务操作
                 }, cancellationToken).WaitAsync(cancellationToken);
 
                 Assert.Fail($"BlockingCallTimeout should not have completed successfully, but returned {res}");

@@ -511,10 +511,10 @@ public static class CosmosStorageFactory
         var documentIdProvider = services.GetKeyedService<IDocumentIdProvider>(name);
         if (documentIdProvider is null)
         {
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
             var partitionKeyProvider = services.GetKeyedService<IPartitionKeyProvider>(name)
                 ?? services.GetRequiredService<IPartitionKeyProvider>();
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
             documentIdProvider = partitionKeyProvider is DefaultPartitionKeyProvider
                 ? services.GetRequiredService<IDocumentIdProvider>()
                 : new DefaultDocumentIdProvider(clusterOptions, partitionKeyProvider);

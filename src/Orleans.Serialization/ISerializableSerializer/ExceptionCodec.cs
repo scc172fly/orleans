@@ -27,9 +27,9 @@ namespace Orleans.Serialization
     public sealed class ExceptionCodec : IFieldCodec<Exception>, IBaseCodec<Exception>, IGeneralizedCodec, IGeneralizedBaseCodec, IBaseCopier<Exception>
     {
         private readonly StreamingContext _streamingContext;
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
         private readonly FormatterConverter _formatterConverter;
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
         private readonly Action<object, SerializationInfo, StreamingContext> _baseExceptionConstructor;
         private readonly TypeConverter _typeConverter;
         private readonly IFieldCodec<Dictionary<object, object?>> _dictionaryCodec;
@@ -54,10 +54,10 @@ namespace Orleans.Serialization
         {
             ArgumentNullExceptionPolyfill.ThrowIfNull(exceptionSerializationOptions);
 
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             _streamingContext = new StreamingContext(StreamingContextStates.All);
             _formatterConverter = new FormatterConverter();
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
             _baseExceptionConstructor = new SerializationConstructorFactory().GetSerializationConstructorDelegate(typeof(Exception));
             _typeConverter = typeConverter;
             _dictionaryCodec = dictionaryCodec;
@@ -124,12 +124,12 @@ namespace Orleans.Serialization
 
         internal SerializationInfo GetObjectDataCore(Exception value)
         {
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             var info = new SerializationInfo(value.GetType(), _formatterConverter);
-#pragma warning disable SYSLIB0051 // Type or member is obsolete
+#pragma warning disable SYSLIB0051 // 类型或成员已过时
             value.GetObjectData(info, _streamingContext);
-#pragma warning restore SYSLIB0051 // Type or member is obsolete
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0051 // 类型或成员已过时
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
             return info;
         }
 
@@ -150,9 +150,9 @@ namespace Orleans.Serialization
 
         internal void SetBasePropertiesCore(Exception value, string? message, string? stackTrace, Exception? innerException, int hResult, Dictionary<object, object?>? data)
         {
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             var info = new SerializationInfo(typeof(Exception), _formatterConverter);
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
             info.AddValue("Message", message, typeof(string));
             info.AddValue("StackTraceString", null, typeof(string));
             info.AddValue("InnerException", innerException, typeof(Exception));

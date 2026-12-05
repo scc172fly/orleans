@@ -81,15 +81,15 @@ internal class JobRunContext : IJobRunContext
 /// {
 ///     public Task ExecuteJobAsync(IJobRunContext context, CancellationToken attemptCancellationToken)
 ///     {
-///         // Process the durable job
+///         // 处理持久作业
 ///         var jobName = context.Job.Name;
 ///         var dueTime = context.Job.DueTime;
 ///
-///         // This token requests cancellation of this execution attempt, for example during silo shutdown.
-///         // The durable job remains eligible for another attempt on another host.
+///         // 此令牌用于请求取消本次执行尝试，例如在 Silo 关闭时。
+///         // 该持久作业仍可在其他主机上再次执行。
 ///         attemptCancellationToken.ThrowIfCancellationRequested();
 ///
-///         // Perform job logic here
+///         // 在此执行作业逻辑
 ///
 ///         return Task.CompletedTask;
 ///     }

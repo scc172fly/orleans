@@ -507,7 +507,7 @@ namespace Orleans.Runtime
             var address = Endpoint.Address;
             if (address.AddressFamily == AddressFamily.InterNetwork) // IPv4
             {
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
                 BinaryPrimitives.WriteInt32LittleEndian(bytes[12..], (int)address.Address);
 #pragma warning restore CS0618
                 bytes[..12].Clear();

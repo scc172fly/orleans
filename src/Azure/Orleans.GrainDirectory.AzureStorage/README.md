@@ -28,7 +28,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Azure Storage as grain directory
+            // 配置 Azure 存储作为 Grain 目录
             .UseAzureStorageGrainDirectoryAsDefault(options =>
             {
                 options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
@@ -36,7 +36,7 @@ var builder = Host.CreateApplicationBuilder(args)
             });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 

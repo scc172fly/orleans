@@ -30,7 +30,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Enable transactions
+            // 启用事务
             .AddAzureTableTransactionalStateStorage(
                 name: "TransactionStore",
                 configureOptions: options =>
@@ -40,7 +40,7 @@ var builder = Host.CreateApplicationBuilder(args)
             .UseTransactions();
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -48,12 +48,12 @@ await builder.RunAsync();
 
 ## 示例：在 Grain 中使用事务
 ```csharp
-// A grain with transactional state
+// 具有事务状态的 Grain
 public class MyTransactionalGrain : Grain, IMyTransactionalGrain
 {
     private readonly ITransactionalState<MyState> _state;
 
-    // Inject the transactional state
+    // 注入事务状态
     public MyTransactionalGrain(
         [TransactionalState("state", "TransactionStore")]
         ITransactionalState<MyState> state)
@@ -61,34 +61,34 @@ public class MyTransactionalGrain : Grain, IMyTransactionalGrain
         _state = state;
     }
 
-    // Method that performs a transaction
+    // 执行事务的方法
     [Transaction(TransactionOption.Create)]
     public async Task Transfer(string otherGrainKey, int amount)
     {
-        // Read our state within the transaction
+        // 在事务中读取本 Grain 的状态
         var myState = await _state.PerformRead(state => state);
         
-        // Ensure we have enough balance
+        // 确认余额充足
         if (myState.Balance < amount)
             throw new InvalidOperationException("Insufficient funds");
             
-        // Update our state within the transaction
+        // 在事务中更新本 Grain 的状态
         await _state.PerformUpdate(s => s.Balance -= amount);
         
-        // Call another grain within the same transaction
+        // 在同一事务中调用另一个 Grain
         var otherGrain = GrainFactory.GetGrain<IMyTransactionalGrain>(otherGrainKey);
         await otherGrain.Deposit(amount);
     }
 
-    // Method that participates in a transaction
+    // 参与事务的方法
     [Transaction(TransactionOption.Join)]
     public Task Deposit(int amount)
     {
-        // Update state within the joined transaction
+        // 在加入的事务中更新状态
         return _state.PerformUpdate(s => s.Balance += amount);
     }
 
-    // Read operation within a transaction
+    // 事务中的读取操作
     [Transaction(TransactionOption.CreateOrJoin)]
     public Task<int> GetBalance()
     {
@@ -96,7 +96,7 @@ public class MyTransactionalGrain : Grain, IMyTransactionalGrain
     }
 }
 
-// State class
+// 状态类
 
 public class MyState
 {

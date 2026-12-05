@@ -36,13 +36,13 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
 
-// Define a grain interface
+// 定义 Grain 接口
 public interface IHelloGrain : IGrainWithStringKey
 {
     Task<string> SayHello(string greeting);
 }
 
-// Implement the grain interface
+// 实现 Grain 接口
 public class HelloGrain : Grain, IHelloGrain
 {
     public Task<string> SayHello(string greeting)
@@ -55,7 +55,7 @@ var builder = Host.CreateApplicationBuilder(args)
     .UseOrleans(siloBuilder =>
     {
         siloBuilder
-            // Configure ADO.NET for clustering
+            // 配置 ADO.NET 集群
             .UseAdoNetClustering(options =>
             {
                 options.Invariant = "System.Data.SqlClient";  // Or other providers like "MySql.Data.MySqlClient", "Npgsql", etc.
@@ -66,15 +66,15 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("World");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -90,7 +90,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
 
-// Define a grain interface
+// 定义 Grain 接口
 public interface IHelloGrain : IGrainWithStringKey
 {
     Task<string> SayHello(string greeting);
@@ -100,7 +100,7 @@ var clientBuilder = Host.CreateApplicationBuilder(args)
     .UseOrleansClient(clientBuilder =>
     {
         clientBuilder
-            // Configure the client to use ADO.NET for clustering
+            // 配置客户端使用 ADO.NET 集群
             .UseAdoNetClustering(options =>
             {
                 options.Invariant = "Microsoft.Data.SqlClient";  // Or other providers like "MySql.Data.MySqlClient", "Npgsql", etc.
@@ -112,14 +112,14 @@ var host = clientBuilder.Build();
 await host.StartAsync();
 var client = host.Services.GetRequiredService<IClusterClient>();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("World");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

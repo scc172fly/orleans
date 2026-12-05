@@ -19,13 +19,13 @@ dotnet add package Microsoft.Orleans.Reminders.AdoNet
 还需要为所用数据库安装相应的 ADO.NET 提供程序：
 
 ```shell
-# For SQL Server
+# 适用于 SQL Server
 dotnet add package Microsoft.Data.SqlClient
 
-# For MySQL
+# 适用于 MySQL
 dotnet add package MySql.Data
 
-# For PostgreSQL
+# 适用于 PostgreSQL
 dotnet add package Npgsql
 ```
 
@@ -39,13 +39,13 @@ using Orleans.Configuration;
 using Orleans.Hosting;
 using Example;
 
-// Create a host builder
+// 创建宿主生成器
 var builder = Host.CreateApplicationBuilder(args);
 builder.UseOrleans(siloBuilder =>
 {
     siloBuilder
         .UseLocalhostClustering()
-        // Configure ADO.NET as reminder storage
+        // 配置 ADO.NET 作为提醒存储
         .UseAdoNetReminderService(options =>
         {
             options.Invariant = "Microsoft.Data.SqlClient";  // For SQL Server
@@ -53,16 +53,16 @@ builder.UseOrleans(siloBuilder =>
         });
 });
 
-// Build and start the host
+// 构建并启动宿主
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a grain reference and use it
+// 获取并使用 Grain 引用
 var grain = host.Services.GetRequiredService<IGrainFactory>().GetGrain<IReminderGrain>("my-reminder-grain");
 await grain.StartReminder("DailyReport");
 Console.WriteLine("Reminder started successfully!");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -91,7 +91,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
     {
         _reminderName = reminderName;
 
-        // Register a persistent reminder
+        // 注册持久化提醒
         await RegisterOrUpdateReminder(
             reminderName,
             TimeSpan.FromMinutes(2),  // Time to delay before the first tick (must be > 1 minute)
@@ -100,7 +100,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
 
     public async Task StopReminder()
     {
-        // Find and unregister the reminder
+        // 查找并取消注册提醒
         var reminder = await GetReminder(_reminderName);
         if (reminder != null)
         {
@@ -110,7 +110,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
 
     public Task ReceiveReminder(string reminderName, TickStatus status)
     {
-        // This method is called when the reminder ticks
+        // 提醒触发时调用此方法
         Console.WriteLine($"Reminder {reminderName} triggered at {DateTime.UtcNow}. Status: {status}");
         return Task.CompletedTask;
     }

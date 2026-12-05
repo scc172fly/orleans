@@ -236,7 +236,7 @@ namespace Orleans.Runtime.Configuration
         {
             string[] secretKeys =
             {
-                "AccountKey=",                              // Azure Storage
+                "AccountKey=",                              // Azure 存储
                 "SharedAccessSignature=",                   // 多种 Azure 服务
                 "SharedAccessKey=", "SharedSecretValue=",   // ServiceBus
                 "Password=",                                // SQL

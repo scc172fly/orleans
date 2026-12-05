@@ -35,9 +35,9 @@ internal sealed class IPAddressComparer : IComparer<IPAddress>
 
         if (leftFamily == AddressFamily.InterNetwork)
         {
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
             return left.Address.CompareTo(right.Address);
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
         }
 
         Span<byte> leftBytes = stackalloc byte[16];

@@ -335,7 +335,7 @@ internal sealed partial class ActivationMigrationManager : SystemTarget, IActiva
 
 #pragma warning disable IDE0052 // Remove unread private members. 理由：此字段仅用于诊断。
     private readonly Task? _membershipUpdatesTask;
-#pragma warning restore IDE0052 // Remove unread private members
+#pragma warning restore IDE0052 // 删除从未读取的私有成员
 
     public ActivationMigrationManager(
         ILocalSiloDetails localSiloDetails,

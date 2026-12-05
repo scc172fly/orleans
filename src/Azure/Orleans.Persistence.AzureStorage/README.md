@@ -27,7 +27,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
 
-// Define grain interface
+// 定义 Grain 接口
 public interface IMyGrain : IGrainWithStringKey
 {
     Task SetData(string data);
@@ -40,14 +40,14 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Azure Table Storage as grain storage
+            // 配置 Azure 表存储作为 Grain 存储
             .AddAzureTableGrainStorage(
                 name: "tableStore",
                 configureOptions: options =>
                 {
                     options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
                 })
-            // Configure Azure Blob Storage as grain storage
+            // 配置 Azure Blob 存储作为 Grain 存储
             .AddAzureBlobGrainStorage(
                 name: "blobStore",
                 configureOptions: options =>
@@ -59,16 +59,16 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IMyGrain>("user123");
 await grain.SetData("Hello from Azure Storage!");
 var response = await grain.GetData();
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain data: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -82,7 +82,7 @@ using Orleans;
 using Orleans.Runtime;
 namespace ExampleGrains;
 
-// Define grain state class
+// 定义 Grain 状态类
 
 public class MyGrainState
 {
@@ -90,7 +90,7 @@ public class MyGrainState
     public int Version { get; set; }
 }
 
-// Grain implementation that uses the Azure storage
+// 使用 Azure 存储的 Grain 实现
 public class MyGrain : Grain, IMyGrain, IGrainWithStringKey
 {
     private readonly IPersistentState<MyGrainState> _state;

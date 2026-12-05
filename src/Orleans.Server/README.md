@@ -28,7 +28,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
 
-// Define a grain interface
+// 定义 Grain 接口
 namespace MyGrainNamespace;
 
 public interface IMyGrain : IGrainWithStringKey
@@ -36,7 +36,7 @@ public interface IMyGrain : IGrainWithStringKey
     Task<string> DoSomething();
 }
 
-// Implement the grain interface
+// 实现 Grain 接口
 public class MyGrain : Grain, IMyGrain
 {
     public Task<string> DoSomething()
@@ -46,7 +46,7 @@ public class MyGrain : Grain, IMyGrain
 }
 
 
-// Create the host
+// 创建宿主
 var builder = Host.CreateApplicationBuilder(args)
     .UseOrleans(siloBuilder =>
     {
@@ -54,19 +54,19 @@ var builder = Host.CreateApplicationBuilder(args)
             .UseLocalhostClustering();
     });
 
-// Start the host
+// 启动宿主
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IMyGrain>("my-grain-id");
 var result = await grain.DoSomething();
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Result: {result}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

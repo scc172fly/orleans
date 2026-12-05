@@ -59,7 +59,7 @@ var siloHost = Host.CreateDefaultBuilder(args)
             options.PrimarySiloEndpoint = new IPEndPoint(IPAddress.Loopback, 11111));
         builder.ConfigureEndpoints(IPAddress.Loopback, 11111, 30000);
         builder.AddDashboard();
-        // ... other configuration
+        // ……其他配置
     })
     .Build();
 ```
@@ -71,19 +71,19 @@ var siloHost = Host.CreateDefaultBuilder(args)
 ```csharp
 var dashboardBuilder = WebApplication.CreateBuilder(args);
 
-// Configure Orleans client
+// 配置 Orleans 客户端
 dashboardBuilder.UseOrleansClient(clientBuilder =>
 {
     clientBuilder.UseStaticClustering(options =>
         options.Gateways.Add(new IPEndPoint(IPAddress.Loopback, 30000).ToGatewayUri()));
 
-    // Add dashboard services
+    // 添加仪表板服务
     clientBuilder.AddDashboard();
 });
 
 var app = dashboardBuilder.Build();
 
-// Map dashboard endpoints
+// 映射仪表板端点
 app.MapOrleansDashboard();
 
 await app.RunAsync();

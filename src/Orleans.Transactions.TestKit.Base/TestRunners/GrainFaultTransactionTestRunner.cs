@@ -181,7 +181,7 @@ namespace Orleans.Transactions.TestKit
             Func<Task> task = () => coordinator.OrphanCallTransaction();
             await task.Should().ThrowAsync<OrleansOrphanCallException>();
 
-            //await Task.Delay(20000); // give time for GC
+            //await Task.Delay(20000); // 为垃圾回收留出时间
 
             await TestAfterDustSettles(async () =>
             {

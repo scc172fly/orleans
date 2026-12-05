@@ -30,11 +30,11 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure System.Text.Json as a serializer
+            // 配置 System.Text.Json 作为序列化器
             .AddSerializer(serializerBuilder => serializerBuilder.AddSystemTextJsonSerializer(type => type.Namespace.StartsWith("ExampleGrains")));
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -46,7 +46,7 @@ using Orleans;
 using System.Text.Json.Serialization;
 namespace ExampleGrains;
 
-// Define a class with System.Text.Json attributes
+// 定义带有 System.Text.Json 特性的类
 public class MyJsonClass
 {
     [JsonPropertyName("full_name")]
@@ -62,7 +62,7 @@ public class MyJsonClass
     public string SecretData { get; set; }
 }
 
-// You can use it directly in your grain interfaces and implementation
+// 可直接在 Grain 接口和实现中使用它
 public interface IMyGrain : IGrainWithStringKey
 {
     Task<MyJsonClass> GetData();

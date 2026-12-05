@@ -17,7 +17,7 @@ public class VotesController : Controller
         _logger = logger;
     }
 
-    // GET api/votes
+    // 获取投票：GET api/votes
     [HttpGet]
     public async Task<ActionResult> Get()
     {
@@ -32,7 +32,7 @@ public class VotesController : Controller
         return Json(result);
     }
 
-    // PUT api/votes/name
+    // 更新投票：PUT api/votes/name
     [HttpPut("{name}")]
     public async Task<ActionResult> Put(string name)
     {
@@ -46,7 +46,7 @@ public class VotesController : Controller
         return Ok();
     }
 
-    // DELETE api/votes/name
+    // 删除投票：DELETE api/votes/name
     [HttpDelete("{name}")]
     public async Task<ActionResult> Delete(string name)
     {

@@ -319,7 +319,7 @@ namespace UnitTests.Grains
             // 上一个激活实例（Grain 的上一轮实例化）注册的提醒……所以需要谨慎处理
             if (!this.sequence.ContainsKey(reminderName))
             {
-                // allReminders.Add(reminderName, r); // not using allReminders at the moment
+                // allReminders.Add(reminderName, r); // 目前未使用 allReminders
                 //counters.Add(reminderName, 0);
                 this.sequence.Add(reminderName, 0); // 处理本次提醒器触发时，将更新到最新的序号
             }

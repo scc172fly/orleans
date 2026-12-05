@@ -254,7 +254,7 @@ namespace UnitTests.General
         {
             var testHooks = this.Client.GetTestHooks(this.HostedCluster.Primary!);
             SiloAddress truth = testHooks.GetConsistentRingPrimaryTargetSilo(key).Result; //expected;
-            //if (truth == null) // if the truth isn't passed, we compute it here
+            //if (truth == null) // 未传入预期结果时在此处计算
             //{
             //    truth = silos.Find(siloAddr => (key <= siloAddr.GetConsistentHashCode()));
             //    if (truth == null)

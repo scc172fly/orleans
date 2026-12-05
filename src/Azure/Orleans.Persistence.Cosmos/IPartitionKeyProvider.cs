@@ -15,9 +15,9 @@ public interface IPartitionKeyProvider
     ValueTask<string> GetPartitionKey(string grainType, GrainId grainId);
 }
 
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
 internal sealed class DefaultPartitionKeyProvider : IPartitionKeyProvider
 {
     public ValueTask<string> GetPartitionKey(string grainType, GrainId grainId) => new(CosmosIdSanitizer.Sanitize(grainType));
 }
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时

@@ -54,7 +54,7 @@ description: "演示传输层安全（TLS）的 Orleans 示例。"
 `TLS.Contracts` 中的 `CertificateHelper` 类负责证书管理：
 
 ```csharp
-// Automatically ensures a certificate exists (creates if missing)
+// 确保证书存在，缺失时自动创建
 CertificateHelper.EnsureCertificateExists();
 ```
 
@@ -72,8 +72,8 @@ builder.UseTls(
     CertificateHelper.StoreLocation,
     options =>
     {
-        // In this sample there is only one server, however if there are multiple silos then the TargetHost must be set
-        // for each connection which is initiated.
+        // 本示例只有一个服务器。如果有多个 Silo，则必须为
+        // 每个发起的连接设置 TargetHost。
         options.OnAuthenticateAsClient = (connection, sslOptions) =>
         {
             sslOptions.TargetHost = CertificateHelper.CertificateSubject;
@@ -81,7 +81,7 @@ builder.UseTls(
 
         if (isDevelopment)
         {
-            // NOTE: Do not do this in a production environment
+            // 注意：请勿在生产环境中这样做
             options.AllowAnyRemoteCertificate();
         }
     })

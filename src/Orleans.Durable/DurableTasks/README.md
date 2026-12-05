@@ -69,7 +69,7 @@ System.Text.Json 将其写为 `{"Target":"{grain type}/{grain key}","Id":"{task 
 _pending.Value = order.GetDurableTask<OrderResult>(orderTaskId).Address;
 await WriteStateAsync();
 
-// Later, after any number of reactivations, in a durable task or elsewhere:
+// 之后，无论经过多少次重新激活，都可在持久任务或其他位置执行：
 var result = await GrainFactory.GetDurableTask<OrderResult>(_pending.Value);
 ```
 
@@ -145,10 +145,10 @@ public sealed class OrderGrain(IDurableTaskManager tasks) : DurableGrain, IOrder
 调用方何时继续执行：
 
 ```csharp
-// In a workflow: start the order as an independent root task, in the same write as the basket's change.
+// 在工作流中，将订单作为独立的根任务启动，并与购物车变更在同一次写入中提交。
 _ = order.PlaceOrderAsync(request).Detached(PlaceOrderTaskId(orderId)).Post();
 
-// Anywhere: return once the target holds the task, so its ID can be handed to other parties.
+// 在任意位置，等到目标持有该任务后即可返回，以便将任务 ID 交给其他参与方。
 var placement = await order.PlaceOrderAsync(request).WithId(PlaceOrderTaskId(orderId)).ScheduleAsync();
 ```
 
@@ -236,13 +236,13 @@ var placement = await order.PlaceOrderAsync(request).WithId(PlaceOrderTaskId(ord
 ```csharp
 static readonly DurableSignal<Shipment> Shipped = new("shipped");
 
-// In the workflow, which a client or another grain invoked under its task ID.
+// 在由客户端或另一个 Grain 按任务 ID 调用的工作流中。
 var shipment = await Shipped.WaitAsync();
 
-// From a client, or from a durable task on another grain.
+// 从客户端或另一个 Grain 上的持久任务调用。
 await order.SignalDurableTaskAsync(workflowId, Shipped, shipment);
 
-// From the grain's own methods.
+// 从 Grain 自身的方法调用。
 await tasks.SignalAsync(workflowId, Shipped, shipment);
 ```
 

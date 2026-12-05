@@ -26,16 +26,16 @@ dotnet add package Microsoft.Orleans.Serialization
 ## 示例
 
 ```csharp
-// Creating a serializer
+// 创建序列化器
 var services = new ServiceCollection();
 services.AddSerializer();
 var serviceProvider = services.BuildServiceProvider();
 var serializer = serviceProvider.GetRequiredService<Serializer>();
 
-// Serializing an object
+// 序列化对象
 var bytes = serializer.SerializeToArray(myObject);
 
-// Deserializing an object
+// 反序列化对象
 var deserializedObject = serializer.Deserialize<MyType>(bytes);
 ```
 

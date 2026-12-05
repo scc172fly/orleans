@@ -135,7 +135,7 @@ namespace Orleans.Runtime.ReminderService
             var remEntries = new List<ReminderEntry>();
             foreach (var entry in entries)
             {
-#pragma warning disable RCS1075 // Avoid empty catch clause that catches System.Exception.
+#pragma warning disable RCS1075 // 避免使用捕获 System.Exception 的空 catch 块。
                 try
                 {
                     ReminderEntry converted = ConvertFromTableEntry(entry.Entity, entry.ETag);
@@ -145,7 +145,7 @@ namespace Orleans.Runtime.ReminderService
                 {
                     // 忽略……
                 }
-#pragma warning restore RCS1075 // Avoid empty catch clause that catches System.Exception.
+#pragma warning restore RCS1075 // 避免使用捕获 System.Exception 的空 catch 块。
             }
             return new ReminderTableData(remEntries);
         }

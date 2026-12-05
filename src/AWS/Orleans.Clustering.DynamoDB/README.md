@@ -28,13 +28,13 @@ using System.Threading.Tasks;
 
 namespace ExampleGrains;
 
-// Define a grain interface
+// 定义 Grain 接口
 public interface IHelloGrain : IGrainWithStringKey
 {
     Task<string> SayHello(string greeting);
 }
 
-// Implement the grain interface
+// 实现 Grain 接口
 public class HelloGrain : Grain, IHelloGrain
 {
     public Task<string> SayHello(string greeting)
@@ -47,7 +47,7 @@ var builder = Host.CreateApplicationBuilder(args)
     .UseOrleans(siloBuilder =>
     {
         siloBuilder
-            // Configure DynamoDB clustering
+            // 配置 DynamoDB 集群
             .UseDynamoDBClustering(options =>
             {
                 options.Service = "us-east-1";
@@ -59,15 +59,15 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IHelloGrain>("user123");
 var response = await grain.SayHello("DynamoDB");
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Grain response: {response}");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

@@ -36,7 +36,7 @@ var builder = Host.CreateApplicationBuilder(args)
             });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 

@@ -35,7 +35,7 @@ function Send-EffectCommand($path, $body) {
         -Body (ConvertTo-Json -InputObject $body -Depth 10)
 }
 $accepted = Send-EffectCommand "external-effects/$order/" @{ identity = $identity; request = $request }
-# Durable Jobs dispatches committed pending effects. /run also advances work which is already due.
+# 持久作业会分派已提交但待处理的副作用。/run 也会推进已到期的工作。
 Invoke-RestMethod "$service/external-effects/$order/run" -Method Post
 $payment = Send-EffectCommand "external-effects/$order/inspect" $identity
 $payment
@@ -129,14 +129,14 @@ Invoke-RestMethod "$service/external-effects/$order/run" -Method Post
 $pending = Send-EffectCommand "external-effects/$order/inspect" $emailIdentity
 $pending | Select-Object status, providerKey, attempts, evidence, resolutionOwner, nextAction, nextActionAt, revision
 
-# After obtaining the provider receipt, the authorized operator records the decision.
-# ProviderOutcome: Applied=0, Rejected=1, ProvenNoEffect=2, Unknown=3.
+# 获取提供方回执后，由获授权的操作员记录决定。
+# 提供方结果（ProviderOutcome）：Applied=0、Rejected=1、ProvenNoEffect=2、Unknown=3。
 Send-EffectCommand "external-effects/$order/resolve" @{
     identity = $emailIdentity; expectedRevision = $pending.revision
     outcome = 0; evidence = 'Support case 42: provider receipt verified'
 }
 
-# A customer-requested second copy is a new operation with its own key and explicit authorization.
+# 客户要求再生成一份时，需要为这次新操作分配独立的键，并取得明确授权。
 $resend = $emailIdentity.Clone()
 $resend.operationId = 'customer-requested-copy'
 Send-EffectCommand "external-effects/$order/follow-up" @{

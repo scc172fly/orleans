@@ -28,7 +28,7 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 
-// Define grain state and events
+// 定义 Grain 状态和事件
 namespace BankAccount;
 
 public class BankAccountState
@@ -48,7 +48,7 @@ public class WithdrawalEvent
     public decimal Amount { get; set; }
 }
 
-// Grain interface
+// Grain 接口
 public interface IBankAccountGrain : IGrainWithStringKey
 {
     Task<decimal> GetBalance();
@@ -57,12 +57,12 @@ public interface IBankAccountGrain : IGrainWithStringKey
     Task<IReadOnlyList<object>> GetHistory();
 }
 
-// Event-sourced grain implementation using JournaledGrain
+// 使用 JournaledGrain 实现事件溯源 Grain
 public class BankAccountGrain : JournaledGrain<BankAccountState, object>, IBankAccountGrain
 {
     public async Task<decimal> GetBalance()
     {
-        // The state is automatically hydrated from the event log
+        // 根据事件日志自动还原状态
         return State.Balance;
     }
 
@@ -71,10 +71,10 @@ public class BankAccountGrain : JournaledGrain<BankAccountState, object>, IBankA
         if (amount <= 0)
             throw new ArgumentException("Deposit amount must be positive");
 
-        // Record the event - this will be persisted and applied to state
+        // 记录事件，随后将其持久化并应用到状态
         RaiseEvent(new DepositEvent { Amount = amount });
         
-        // Confirm the event is persisted
+        // 确认事件已持久化
         await ConfirmEvents();
     }
 
@@ -86,20 +86,20 @@ public class BankAccountGrain : JournaledGrain<BankAccountState, object>, IBankA
         if (State.Balance < amount)
             throw new InvalidOperationException("Insufficient funds");
 
-        // Record the event
+        // 记录事件
         RaiseEvent(new WithdrawalEvent { Amount = amount });
         
-        // Confirm the event is persisted
+        // 确认事件已持久化
         await ConfirmEvents();
     }
 
     public Task<IReadOnlyList<object>> GetHistory()
     {
-        // Return the complete history of events
+        // 返回完整的事件历史
         return Task.FromResult<IReadOnlyList<object>>(RetrieveConfirmedEvents(0, Version).ToList());
     }
 
-    // Event handlers to update the state based on events
+    // 根据事件更新状态的事件处理程序
     protected override void ApplyEvent(object @event)
     {
         switch (@event)
@@ -134,13 +134,13 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure the log consistency provider for event sourcing
+            // 为事件溯源配置日志一致性提供程序
             .AddLogStorageBasedLogConsistencyProvider("LogStorage")
-            // Configure a storage provider to store the events
+            // 配置用于保存事件的存储提供程序
             .AddMemoryGrainStorage("PubSubStore")
             .ConfigureServices(services =>
             {
-                // Configure default log consistency provider
+                // 配置默认日志一致性提供程序
                 services.Configure<JournaledGrainOptions>(options =>
                 {
                     options.DefaultLogConsistencyProvider = "LogStorage";
@@ -151,22 +151,22 @@ var builder = Host.CreateApplicationBuilder(args)
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var bankAccount = client.GetGrain<IBankAccountGrain>("account-123");
 
-// Call grain methods
+// 调用 Grain 方法
 await bankAccount.Deposit(100);
 await bankAccount.Withdraw(25);
 var balance = await bankAccount.GetBalance();
 
-// Print the result
+// 输出结果
 Console.WriteLine($"Account balance: ${balance}");
 
 var history = await bankAccount.GetHistory();
 Console.WriteLine($"Transaction history: {history.Count} events");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 

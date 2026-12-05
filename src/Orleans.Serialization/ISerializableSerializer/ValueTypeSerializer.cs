@@ -29,9 +29,9 @@ namespace Orleans.Serialization
         private readonly ValueConstructor _constructor;
         private readonly SerializationCallbacksFactory.SerializationCallbacks<SerializationCallback> _callbacks;
 
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
         private readonly IFormatterConverter _formatterConverter;
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
         private readonly StreamingContext _streamingContext;
         private readonly SerializationEntryCodec _entrySerializer;
 
@@ -41,9 +41,9 @@ namespace Orleans.Serialization
             SerializationCallbacksFactory.SerializationCallbacks<SerializationCallback> callbacks,
             SerializationEntryCodec entrySerializer,
             StreamingContext streamingContext,
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             IFormatterConverter formatterConverter)
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
         {
             _constructor = constructor;
             _callbacks = callbacks;
@@ -58,12 +58,12 @@ namespace Orleans.Serialization
             var item = (T)value;
             _callbacks.OnSerializing?.Invoke(ref item, _streamingContext);
 
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             var info = new SerializationInfo(Type, _formatterConverter);
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             ((ISerializable)value).GetObjectData(info, _streamingContext);
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
 
             TypeSerializerCodec.WriteField(ref writer, 0, info.ObjectType);
 
@@ -91,9 +91,9 @@ namespace Orleans.Serialization
         [return: System.Diagnostics.CodeAnalysis.MaybeNull]
         public override object ReadValue<TInput>(ref Reader<TInput> reader, Type type)
         {
-#pragma warning disable SYSLIB0050 // Type or member is obsolete
+#pragma warning disable SYSLIB0050 // 类型或成员已过时
             var info = new SerializationInfo(Type, _formatterConverter);
-#pragma warning restore SYSLIB0050 // Type or member is obsolete
+#pragma warning restore SYSLIB0050 // 类型或成员已过时
             T result = default;
 
             _callbacks.OnDeserializing?.Invoke(ref result, _streamingContext);

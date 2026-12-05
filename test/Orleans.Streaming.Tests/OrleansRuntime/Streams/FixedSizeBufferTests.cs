@@ -39,9 +39,9 @@ namespace UnitTests.OrleansRuntime.Streams
             Assert.False(buffer.TryGetSegment(TestBlockSize + 1, out segment), "Should not be able to get segement that is bigger than block.");
             Assert.Null(segment.Array);
             Assert.Equal(0, segment.Offset);
-#pragma warning disable xUnit2013 // Do not use equality check to check for collection size.
+#pragma warning disable xUnit2013 // 请勿使用相等性断言检查集合大小。
             Assert.Equal(0, segment.Count);
-#pragma warning restore xUnit2013 // Do not use equality check to check for collection size.
+#pragma warning restore xUnit2013 // 请勿使用相等性断言检查集合大小。
         }
 
         [Fact, TestCategory("BVT"), TestCategory("Streaming")]
@@ -71,9 +71,9 @@ namespace UnitTests.OrleansRuntime.Streams
             Assert.False(buffer.TryGetSegment(1, out segment), string.Format("Should be able to get {0}th segement of size 1.", TestBlockSize + 1));
             Assert.Null(segment.Array);
             Assert.Equal(0, segment.Offset);
-#pragma warning disable xUnit2013 // Do not use equality check to check for collection size.
+#pragma warning disable xUnit2013 // 请勿使用相等性断言检查集合大小。
             Assert.Equal(0, segment.Count);
-#pragma warning restore xUnit2013 // Do not use equality check to check for collection size.
+#pragma warning restore xUnit2013 // 请勿使用相等性断言检查集合大小。
         }
 
         private void MyTestPurge(IDisposable resource, FixedSizeBuffer actualBuffer)

@@ -4,7 +4,7 @@ namespace Orleans.Caching.Internal;
 /// 表示在缓存生命周期内收集的缓存指标。
 /// 如果指标已禁用。
 /// </summary>
-// Derived from BitFaster.Caching by Alex Peck
+// 改编自 Alex Peck 编写的 BitFaster.Caching
 // https://github.com/bitfaster/BitFaster.Caching/blob/5b2d64a1afcc251787fbe231c6967a62820fc93c/BitFaster.Caching/ICacheMetrics.cs?plain=1#L8C22-L8C35
 internal interface ICacheMetrics
 {

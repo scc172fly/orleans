@@ -8,9 +8,9 @@ namespace Orleans.Runtime
     /// </summary>
     [Serializable]
     [GenerateSerializer]
-#pragma warning disable RCS1194 // Implement exception constructors.
+#pragma warning disable RCS1194 // 实现异常构造函数。
     public sealed class ClientNotAvailableException : OrleansException
-#pragma warning restore RCS1194 // Implement exception constructors.
+#pragma warning restore RCS1194 // 实现异常构造函数。
     {
         /// <summary>
         /// 初始化 <see cref="ClientNotAvailableException"/> 类的新实例。

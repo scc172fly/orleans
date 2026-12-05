@@ -490,11 +490,11 @@ public partial struct PooledBuffer : IBufferWriter<byte>, IDisposable
     /// </summary>
     public readonly struct BufferSlice
     {
-#pragma warning disable IDE1006 // Naming Styles
+#pragma warning disable IDE1006 // 命名样式
         internal readonly PooledBuffer _buffer;
         internal readonly int _offset;
         internal readonly int _length;
-#pragma warning restore IDE1006 // Naming Styles
+#pragma warning restore IDE1006 // 命名样式
 
         /// <summary>
         /// 初始化 <see cref="BufferSlice"/> 类型的新实例。

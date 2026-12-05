@@ -30,7 +30,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure DynamoDB as reminder storage
+            // 配置 DynamoDB 作为提醒存储
             .UseDynamoDBReminderService(options =>
             {
                 options.Service = "us-east-1";
@@ -41,19 +41,19 @@ var builder = Host.CreateApplicationBuilder(args)
             });
     });
 
-// Run the host
+// 运行宿主
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to the grain
+// 获取 Grain 引用
 var reminderGrain = host.Services.GetRequiredService<IGrainFactory>()
     .GetGrain<IReminderGrain>("my-reminder-grain");
 
-// Start the reminder
+// 启动提醒
 await reminderGrain.StartReminder("ExampleReminder");
 Console.WriteLine("Reminder started!");
 
-// Keep the host running until the application is shut down
+// 保持宿主运行，直到应用关闭
 await host.WaitForShutdownAsync();
 ```
 
@@ -84,7 +84,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
     {
         _reminderName = reminderName;
         
-        // Register a persistent reminder
+        // 注册持久化提醒
         await RegisterOrUpdateReminder(
             reminderName,
             TimeSpan.FromMinutes(2),  // Time to delay before the first tick (must be > 1 minute)
@@ -93,7 +93,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
 
     public async Task StopReminder()
     {
-        // Find and unregister the reminder
+        // 查找并取消注册提醒
         var reminder = await GetReminder(_reminderName);
         if (reminder != null)
         {
@@ -103,7 +103,7 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
 
     public Task ReceiveReminder(string reminderName, TickStatus status)
     {
-        // This method is called when the reminder ticks
+        // 提醒触发时调用此方法
         Console.WriteLine($"Reminder {reminderName} triggered at {DateTime.UtcNow}. Status: {status}");
         return Task.CompletedTask;
     }

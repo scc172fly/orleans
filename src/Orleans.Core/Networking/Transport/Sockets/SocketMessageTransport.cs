@@ -421,7 +421,7 @@ internal sealed partial class SocketMessageTransport : MessageTransportBase
 
             isGracefulTermination = true;
 exit:
-/* no op */
+/* 不执行任何操作 */
             ;
         }
         catch (Exception exception)

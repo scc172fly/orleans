@@ -16,7 +16,7 @@ namespace UnitTests.MembershipTests
     {
         internal static readonly TimeSpan Timeout = TimeSpan.FromMinutes(1);
 
-        internal static readonly bool DeleteEntriesAfterTest = true; // false; // Set to false for Debug mode
+        internal static readonly bool DeleteEntriesAfterTest = true; // false; // 需要调试时设为 false
 
         internal static readonly string INSTANCE_STATUS_CREATED = SiloStatus.Created.ToString();  //"Created";
         internal static readonly string INSTANCE_STATUS_ACTIVE = SiloStatus.Active.ToString();    //"Active";

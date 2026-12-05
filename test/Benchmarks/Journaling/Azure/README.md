@@ -25,7 +25,7 @@
 必须指定 `--allow-azure true`。使用已有测试账户，以及具备 Storage Blob Data Contributor 或 Storage Table Data Contributor 角色的 Entra 标识（包括创建与删除隔离容器或表的权限）。`DefaultAzureCredential` 支持本地 Azure CLI 登录与托管标识。通过环境变量配置服务终结点：
 
 ```powershell
-# Sign in using your organization's normal Azure CLI procedure.
+# 按组织的常规流程登录 Azure CLI。
 az login
 $env:JOURNAL_BENCHMARK_BLOB_ENDPOINT = 'https://yourstandardaccount.blob.core.windows.net'
 $env:JOURNAL_BENCHMARK_TABLE_ENDPOINT = 'https://yourtableaccount.table.core.windows.net'
@@ -42,10 +42,10 @@ Azure 终结点通过 HTTPS 使用 Entra 身份验证。运行器从环境变量
 ```powershell
 dotnet build test\Benchmarks\Benchmarks.csproj -c Release -f net11.0
 
-# In a separate terminal, start an installed Azurite on its default loopback ports.
+# 在另一个终端中启动已安装的 Azurite，使用默认回环端口。
 azurite --skipApiVersionCheck --location .\.azurite-journal-bench
 
-# In the benchmark terminal:
+# 在运行基准测试的终端中：
 $run = Join-Path $env:TEMP ('journal-bench-' + [guid]::NewGuid().ToString('N'))
 dotnet run --project test\Benchmarks\Benchmarks.csproj -c Release -f net11.0 --no-build -- `
   Journaling.Azure --backend AzuriteBlob --workload DurableAppend --output $run
@@ -179,7 +179,7 @@ JSON 包含运行时/操作系统信息及明确的来源和单位说明。`Buil
 build:` JSON 行输出相同的构建信息。请将已配置的 `--artifacts` 目录下的 BDN 日志与摘要报告一同保留，尤其是在比较多个运行时或隔离进程时。
 
 ```powershell
-# Correctness-only smoke uses the already built assembly in process.
+# 仅检查正确性的冒烟测试在进程内使用已构建的程序集。
 dotnet run --project test\Benchmarks\Benchmarks.csproj -c Release -f net11.0 --no-build -- `
   Journaling.Azure.Bdn --filter '*AzureJournalBenchmarks*' --job Dry --inProcess `
   --noOverwrite --artifacts "$env:TEMP\journal-bdn-smoke" > "$env:TEMP\journal-bdn-smoke.log" 2>&1
@@ -188,7 +188,7 @@ dotnet run --project test\Benchmarks\Benchmarks.csproj -c Release -f net11.0 --n
 进行比较时使用常规隔离进程工具链（省略 `--inProcess`）；根据项目依赖图为 `--buildTimeout` 提供足够的秒数：
 
 ```powershell
-# Run on the intended benchmark host with an existing standard Azure account.
+# 在目标基准测试主机上使用现有的标准 Azure 账户运行。
 $env:JOURNAL_BENCHMARK_BLOB_ENDPOINT = 'https://yourstandardaccount.blob.core.windows.net'
 $env:JOURNAL_BENCHMARK_ALLOW_AZURE = 'true'
 $env:JOURNAL_BENCHMARK_BDN_BACKENDS = 'StandardBlob'

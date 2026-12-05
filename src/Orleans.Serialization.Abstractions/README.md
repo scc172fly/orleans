@@ -25,7 +25,7 @@ dotnet add package Microsoft.Orleans.Serialization.Abstractions
 ```csharp
 using Orleans.Serialization;
 
-// Define a serializable class
+// 定义可序列化的类
 [GenerateSerializer]
 public class MyData
 {

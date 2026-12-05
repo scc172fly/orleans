@@ -7,7 +7,7 @@ namespace Orleans.Caching.Internal;
 /// 容量分区方案，通过将 80% 的容量分配给温队列，
 /// 优先保留频繁访问的条目。
 /// </summary>
-// Derived from BitFaster.Caching by Alex Peck
+// 改编自 Alex Peck 编写的 BitFaster.Caching
 // https://github.com/bitfaster/BitFaster.Caching/blob/5b2d64a1afcc251787fbe231c6967a62820fc93c/BitFaster.Caching/Lru/FavorWarmPartition.cs
 [DebuggerDisplay("{Hot}/{Warm}/{Cold}")]
 internal readonly struct CapacityPartition

@@ -334,9 +334,9 @@ namespace Orleans
             }
 
             // 请求加入队列后，其所有权归激活实例；实例在调用完成后释放请求。
-#pragma warning disable CA2000 // Dispose objects before losing scope
+#pragma warning disable CA2000 // 离开作用域前释放对象
             var request = new GrainRequest<TState, TResult>(callback, state, cancellationToken);
-#pragma warning restore CA2000 // Dispose objects before losing scope
+#pragma warning restore CA2000 // 离开作用域前释放对象
             try
             {
                 grainContext.ReceiveLocalRequest(request, options);

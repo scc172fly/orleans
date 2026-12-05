@@ -1,4 +1,4 @@
-#pragma warning disable StreamingJsonSerializationExperimental // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+#pragma warning disable StreamingJsonSerializationExperimental // 此类型仅供评估，可能在将来的更新中更改或移除。若要继续，请抑制此诊断。
 
 using System.Buffers.Text;
 using JsonValueKind = System.Text.Json.JsonValueKind;
@@ -513,4 +513,4 @@ namespace Tester.AzureUtils.Streaming
         }
     }
 }
-#pragma warning restore StreamingJsonSerializationExperimental // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+#pragma warning restore StreamingJsonSerializationExperimental // 此类型仅供评估，可能在将来的更新中更改或移除。若要继续，请抑制此诊断。

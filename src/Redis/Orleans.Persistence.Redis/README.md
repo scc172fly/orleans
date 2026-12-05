@@ -29,7 +29,7 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure Redis as grain storage
+            // 配置 Redis 作为 Grain 存储
             .AddRedisGrainStorage(
                 name: "redisStore",
                 configureOptions: options =>
@@ -41,7 +41,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 });
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -49,7 +49,7 @@ await builder.RunAsync();
 
 ## 示例 - 在 Grain 中使用 Grain 存储
 ```csharp
-// Define grain state class
+// 定义 Grain 状态类
 
 public class MyGrainState
 {
@@ -57,7 +57,7 @@ public class MyGrainState
     public int Version { get; set; }
 }
 
-// Grain implementation that uses Redis storage
+// 使用 Redis 存储的 Grain 实现
 public class MyGrain : Grain, IMyGrain, IGrainWithStringKey
 {
     private readonly IPersistentState<MyGrainState> _state;
@@ -126,19 +126,19 @@ using Microsoft.Extensions.DependencyInjection;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-// Add service defaults (Aspire configurations)
+// 添加服务默认设置（Aspire 配置）
 builder.AddServiceDefaults();
 
-// Add Redis via Aspire client integration
+// 通过 Aspire 客户端集成添加 Redis
 builder.AddKeyedRedisClient("redis");
 
-// Add Orleans
+// 添加 Orleans
 builder.UseOrleans();
 
 var host = builder.Build();
 await host.StartAsync();
 
-// Get a reference to a grain and call it
+// 获取 Grain 引用并调用它
 var client = host.Services.GetRequiredService<IClusterClient>();
 var grain = client.GetGrain<IMyGrain>("user123");
 await grain.SetData("Hello from Aspire Redis!");
@@ -150,7 +150,7 @@ await host.WaitForShutdownAsync();
 
 本示例假定 AppHost 项目已按以下方式配置 Redis：
 ```csharp
-// In your AppHost/Program.cs
+// 在 AppHost/Program.cs 中
 var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("redis");

@@ -35,9 +35,9 @@ namespace Orleans.Runtime.GrainDirectory
                     disposeCache = true;
                     return new NullGrainDirectoryCache();
                 case GrainDirectoryOptions.CachingStrategyType.LRU:
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
                 case GrainDirectoryOptions.CachingStrategyType.Adaptive:
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
                     disposeCache = true;
                     return CreateLruGrainDirectoryCache(services, options, directoryInstruments);
                 case GrainDirectoryOptions.CachingStrategyType.Custom:

@@ -28,10 +28,10 @@ let builder =
         .UseOrleans(fun siloBuilder ->
             siloBuilder
                 .UseLocalhostClustering()
-                // F# serialization is automatically configured when the package is referenced
+                // 引用此包时会自动配置 F# 序列化
                 |> ignore)
 
-// Run the host
+// 运行宿主
 await builder.RunAsync()
 ```
 
@@ -39,7 +39,7 @@ await builder.RunAsync()
 
 ## 示例 - 在 Orleans 中使用 F# 类型
 ```fsharp
-// Define F# discriminated union and record types
+// 定义 F# 可辨识联合类型和记录类型
 [<Orleans.GenerateSerializer>]
 type UserRole =
     | [<Id(0u)>] Admin
@@ -54,13 +54,13 @@ type UserRecord = {
     [<Id(3u)>] Tags: string list
 }
 
-// Define a grain interface
+// 定义 Grain 接口
 type IFSharpGrain =
     inherit Orleans.IGrainWithStringKey
     abstract member GetUser: unit -> Task<UserRecord>
     abstract member UpdateUser: UserRecord -> Task
 
-// Grain implementation
+// Grain 实现
 type FSharpGrain() =
     inherit Orleans.Grain()
     let mutable userData = Unchecked.defaultof<UserRecord>
@@ -78,11 +78,11 @@ type FSharpGrain() =
 
 ## 示例 - 使用 F# Grain 的客户端代码
 ```fsharp
-// Client-side code
+// 客户端代码
 let client = clientBuilder.Build()
 let grain = client.GetGrain<IFSharpGrain>("user1")
 
-// Create an F# record with discriminated union
+// 创建包含可辨识联合类型的 F# 记录
 let user = {
     Id = "user1"
     Name = "F# User"
@@ -90,7 +90,7 @@ let user = {
     Tags = ["functional"; "programming"]
 }
 
-// Call the grain with F# types
+// 使用 F# 类型调用 Grain
 grain.UpdateUser(user) |> Async.AwaitTask |> ignore
 let retrievedUser = grain.GetUser() |> Async.AwaitTask |> Async.RunSynchronously
 ```

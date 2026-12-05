@@ -19,9 +19,9 @@ namespace Orleans
         /// </summary>
         /// <returns>表示所执行工作的 <see cref="Task"/>。</returns>
         Task StartAsync(CancellationToken cancellationToken = default)
-#pragma warning disable CS0618 // Type or member is obsolete
+#pragma warning disable CS0618 // 类型或成员已过时
             => Init();
-#pragma warning restore CS0618 // Type or member is obsolete
+#pragma warning restore CS0618 // 类型或成员已过时
 
         /// <summary>
         /// 初始化此实例。

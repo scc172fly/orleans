@@ -134,27 +134,27 @@ builder.UseOrleans(siloBuilder =>
         .UseAzureBlobDurableJobs(options =>
         {
             options.BlobServiceClient = new BlobServiceClient(connectionString);
-            // Use different containers for different environments
+            // 为不同环境使用不同容器
             options.ContainerName = $"durable-jobs-{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")?.ToLowerInvariant()}";
         })
         .ConfigureServices(services =>
         {
             services.Configure<DurableJobsOptions>(options =>
             {
-                // Shard duration: balance between latency and storage overhead
+                // 分片时长用于平衡延迟和存储开销
                 options.ShardDuration = TimeSpan.FromMinutes(5);
                 
-                // Control concurrency to prevent overwhelming the system
+                // 限制并发，避免系统过载
                 options.MaxConcurrentJobsPerSilo = 50;
                 
-                // Custom retry policy with exponential backoff
+                // 采用指数退避的自定义重试策略
                 options.ShouldRetry = (context, exception) =>
                 {
-                    // Don't retry on permanent failures
+                    // 遇到永久性故障时停止重试
                     if (exception is ArgumentException or InvalidOperationException)
                         return null;
                     
-                    // Exponential backoff with max 3 retries
+                    // 采用指数退避，最多重试 3 次
                     if (context.DequeueCount < 3)
                     {
                         var delay = TimeSpan.FromSeconds(Math.Pow(2, context.DequeueCount));
@@ -240,7 +240,7 @@ public class EmailGrain : Grain, IEmailGrain, IDurableJobHandler
             _logger.LogInformation(
                 "Email job {JobId} cancellation request recorded; no future attempt will start",
                 _durableEmailJob.Id);
-            // An already-running attempt may still complete.
+            // 已开始的执行尝试仍可能完成。
             _durableEmailJob = null;
         }
         else
@@ -311,11 +311,11 @@ public class OrderGrain : Grain, IOrderGrain, IDurableJobHandler
         _orderDetails = order;
         var orderId = this.GetPrimaryKey();
 
-        // Create the order
+        // 创建订单
         await _orderService.CreateOrderAsync(orderId, order);
         _logger.LogInformation("Order {OrderId} created for customer {CustomerId}", orderId, order.CustomerId);
 
-        // Schedule payment reminder after 1 hour
+        // 安排 1 小时后的付款提醒
         var paymentReminderTime = DateTimeOffset.UtcNow.AddHours(1);
         await _jobManager.ScheduleJobAsync(
             new ScheduleJobRequest
@@ -331,7 +331,7 @@ public class OrderGrain : Grain, IOrderGrain, IDurableJobHandler
             },
             CancellationToken.None);
 
-        // Schedule order expiration after 24 hours
+        // 将订单过期时间设为 24 小时后
         var expirationTime = DateTimeOffset.UtcNow.AddHours(24);
         await _jobManager.ScheduleJobAsync(
             new ScheduleJobRequest
@@ -419,7 +419,7 @@ public class OrderGrain : Grain, IOrderGrain, IDurableJobHandler
             await _orderService.CancelOrderAsync(orderId, attemptCancellationToken);
             _logger.LogInformation("Order {OrderId} expired and canceled", orderId);
 
-            // Notify customer
+            // 通知客户
             var emailGrain = _grainFactory.GetGrain<IEmailGrain>(order.CustomerEmail);
             await emailGrain.ScheduleEmail(
                 "Order Expired",
@@ -435,7 +435,7 @@ public class OrderGrain : Grain, IOrderGrain, IDurableJobHandler
     }
 }
 
-// Supporting types
+// 辅助类型
 public class OrderDetails
 {
     public string CustomerId { get; set; } = "";
@@ -512,7 +512,7 @@ Blob 提供程序在配置的容器内将 WAL 存储于 `wal/{journalId}`，并�
 ```csharp
 services.Configure<DurableJobsOptions>(options =>
 {
-    // Adjust based on your workload and Azure Storage limits
+    // 根据工作负载和 Azure 存储限制调整
     options.MaxConcurrentJobsPerSilo = 50;
 });
 ```
@@ -569,9 +569,9 @@ var blobServiceClient = new BlobServiceClient(storageAccountUri, credential);
 
 ### 访问控制
 ```csharp
-// Minimum required permissions:
-// - Storage Blob Data Contributor (for read/write/delete operations)
-// - Or custom role with:
+// 最低所需权限：
+// - Storage Blob Data Contributor（用于读取、写入和删除操作）
+// - 或使用具备以下权限的自定义角色：
 //   - Microsoft.Storage/storageAccounts/blobServices/containers/read
 //   - Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read
 //   - Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write

@@ -6,7 +6,7 @@ namespace Orleans.Caching.Internal;
 /// <summary>
 /// 按 CPU 缓存行大小填充的 long 值，用于缓解伪共享。
 /// </summary>
-// Derived from BitFaster.Caching by Alex Peck
+// 改编自 Alex Peck 编写的 BitFaster.Caching
 // https://github.com/bitfaster/BitFaster.Caching/blob/5b2d64a1afcc251787fbe231c6967a62820fc93c/BitFaster.Caching/Counters/PaddedLong.cs
 [StructLayout(LayoutKind.Explicit, Size = 2 * Padding.CACHE_LINE_SIZE)] // 字段之前、之间及之后的填充。
 internal struct PaddedLong

@@ -169,7 +169,7 @@ namespace Orleans.Runtime.ReminderService
         internal async Task DeleteTableEntries()
         {
             List<(ReminderTableEntry Entity, string ETag)> entries = await FindAllReminderEntries();
-            // return manager.DeleteTableEntries(entries); // this doesnt work as entries can be across partitions, which is not allowed
+            // return manager.DeleteTableEntries(entries); // 此操作要求所有条目位于同一分区，而这些条目可能跨越多个分区
             // 按 Grain 哈希码分组，使每次查询访问不同的分区。
             var tasks = new List<Task>();
             var groupedByHash = entries

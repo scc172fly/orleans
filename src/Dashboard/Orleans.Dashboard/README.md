@@ -37,20 +37,20 @@ using Orleans.Dashboard;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configure Orleans
+// 配置 Orleans
 builder.UseOrleans(siloBuilder =>
 {
     siloBuilder.UseLocalhostClustering();
     siloBuilder.UseInMemoryReminderService();
     siloBuilder.AddMemoryGrainStorageAsDefault();
 
-    // Add the dashboard
+    // 添加仪表板
     siloBuilder.AddDashboard();
 });
 
 var app = builder.Build();
 
-// Map dashboard endpoints
+// 映射仪表板端点
 app.MapOrleansDashboard();
 
 app.Run();
@@ -70,19 +70,19 @@ using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configure Orleans client
+// 配置 Orleans 客户端
 builder.UseOrleansClient(clientBuilder =>
 {
     clientBuilder.UseStaticClustering(options =>
         options.Gateways.Add(new IPEndPoint(IPAddress.Loopback, 30000).ToGatewayUri()));
 
-    // Add dashboard services
+    // 添加仪表板服务
     clientBuilder.AddDashboard();
 });
 
 var app = builder.Build();
 
-// Map dashboard endpoints
+// 映射仪表板端点
 app.MapOrleansDashboard();
 
 await app.RunAsync();
@@ -104,10 +104,10 @@ siloBuilder.AddDashboard(options =>
 映射 Dashboard 终结点时，可以自定义路由前缀：
 
 ```csharp
-// Map dashboard at a custom path
+// 将仪表板映射到自定义路径
 app.MapOrleansDashboard(routePrefix: "/dashboard");
 
-// Add authentication
+// 添加身份验证
 app.MapOrleansDashboard().RequireAuthorization();
 ```
 

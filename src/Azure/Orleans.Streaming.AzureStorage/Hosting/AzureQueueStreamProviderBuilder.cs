@@ -81,7 +81,7 @@ public sealed class AzureQueueStreamProviderBuilder : IProviderBuilder<ISiloBuil
                         {
                             if (!string.IsNullOrEmpty(uri.Query))
                             {
-                                // SAS URI
+                                // 带共享访问签名（SAS）的 URI
                                 options.QueueServiceClient = new QueueServiceClient(uri);
                             }
                             else

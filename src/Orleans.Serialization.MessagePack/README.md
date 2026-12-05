@@ -30,11 +30,11 @@ var builder = Host.CreateApplicationBuilder(args)
     {
         siloBuilder
             .UseLocalhostClustering()
-            // Configure MessagePack as a serializer
+            // 配置 MessagePack 作为序列化器
             .AddSerializer(serializerBuilder => serializerBuilder.AddMessagePackSerializer());
     });
 
-// Run the host
+// 运行宿主
 await builder.RunAsync();
 ```
 
@@ -50,7 +50,7 @@ using Orleans.Serialization.Serializers;
 using MessagePack;
 namespace ExampleGrains;
 
-// Define a class with MessagePack attributes
+// 定义带有 MessagePack 特性的类
 [MessagePackObject]
 public class MyMessagePackClass
 {
@@ -64,7 +64,7 @@ public class MyMessagePackClass
     public List<string> Tags { get; set; }
 }
 
-// You can use it directly in your grain interfaces and implementation
+// 可直接在 Grain 接口和实现中使用它
 public interface IMyGrain : IGrainWithStringKey
 {
     Task<MyMessagePackClass> GetData();

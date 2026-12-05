@@ -515,7 +515,7 @@ grow:
             public static implicit operator PackedHeaders(uint fields) => new() { _fields = fields };
             public static implicit operator uint(PackedHeaders value) => value._fields;
 
-            // 32 bits: HHHH_HHHH RRRR_DDDD FFFF_FFFF FFFF_FFFF
+            // 32 位： HHHH_HHHH RRRR_DDDD FFFF_FFFF FFFF_FFFF
             // F：MessageFlags 占 16 位。
             // D：Direction 占 4 位。
             // R：ResponseType 占 4 位。

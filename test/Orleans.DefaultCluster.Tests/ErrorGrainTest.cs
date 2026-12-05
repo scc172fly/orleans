@@ -369,7 +369,7 @@ namespace DefaultCluster.Tests
             //if (observeTwice)
             //{
             //    simple1.Subscribe(observer).Wait();
-            //    simple1.SetB(1).Wait(); // send a message to the observer to get it in the cache
+            //    simple1.SetB(1).Wait(); // 向观察者发送一条消息，使其进入缓存
             //}
             //simple2.Subscribe(observer).Wait();
             //simple2.SetA(10).Wait();
