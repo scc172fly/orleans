@@ -97,7 +97,7 @@ await app.RunAsync();
 ```csharp
 siloBuilder.AddDashboard(options =>
 {
-    options.CounterUpdateIntervalMs = 1000; // Metrics update interval (default: 1000ms)
+    options.CounterUpdateIntervalMs = 1000; // 指标更新间隔（默认为 1000 毫秒）
 });
 ```
 

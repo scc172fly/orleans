@@ -199,7 +199,7 @@ spec:
           - name: DOTNET_SHUTDOWNTIMEOUTSECONDS
             value: "120"
           - name: REDIS
-            value: "redis" # The name of the redis service
+            value: "redis" # Redis 服务名称
       terminationGracePeriodSeconds: 180
       imagePullSecrets:
         - name: votingappacr # REPLACEME

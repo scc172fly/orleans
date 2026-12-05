@@ -58,7 +58,7 @@ var builder = Host.CreateApplicationBuilder(args)
             // 配置 ADO.NET 集群
             .UseAdoNetClustering(options =>
             {
-                options.Invariant = "System.Data.SqlClient";  // Or other providers like "MySql.Data.MySqlClient", "Npgsql", etc.
+                options.Invariant = "System.Data.SqlClient";  // 也可使用其他提供程序，例如 "MySql.Data.MySqlClient" 或 "Npgsql"。
                 options.ConnectionString = "Server=localhost;Database=OrleansCluster;User Id=myUsername;******;";
             });
     });
@@ -103,7 +103,7 @@ var clientBuilder = Host.CreateApplicationBuilder(args)
             // 配置客户端使用 ADO.NET 集群
             .UseAdoNetClustering(options =>
             {
-                options.Invariant = "Microsoft.Data.SqlClient";  // Or other providers like "MySql.Data.MySqlClient", "Npgsql", etc.
+                options.Invariant = "Microsoft.Data.SqlClient";  // 也可使用其他提供程序，例如 "MySql.Data.MySqlClient" 或 "Npgsql"。
                 options.ConnectionString = "Server=localhost;Database=OrleansCluster;User Id=myUsername;******;";
             });
     });

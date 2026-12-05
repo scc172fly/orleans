@@ -14,14 +14,14 @@ namespace DistributedTests.Client.Commands
         {
             _runner = new LoadGeneratorScenarioRunner<T>(scenario, loggerFactory);
 
-            // ClientParameters
+            // 客户端参数
             AddOption(OptionHelper.CreateOption<string>("--serviceId", isRequired: true));
             AddOption(OptionHelper.CreateOption<string>("--clusterId", isRequired: true));
             AddOption(OptionHelper.CreateOption<int>("--connectionsPerEndpoint", defaultValue: 1, validator: OptionHelper.OnlyStrictlyPositive));
             AddOption(OptionHelper.CreateOption<Uri>("--azureQueueUri", isRequired: true));
             AddOption(OptionHelper.CreateOption<Uri>("--azureTableUri", isRequired: true));
 
-            // LoadGeneratorParameters
+            // 负载生成器参数
             AddOption(OptionHelper.CreateOption<int>("--numWorkers", defaultValue: 250, validator: OptionHelper.OnlyStrictlyPositive));
             AddOption(OptionHelper.CreateOption<int>("--blocksPerWorker", defaultValue: 10));
             AddOption(OptionHelper.CreateOption<int>("--requestsPerBlock", defaultValue: 500, validator: OptionHelper.OnlyStrictlyPositive));

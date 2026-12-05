@@ -10,16 +10,16 @@
 
 ```
 Orleans.Dashboard.App/
-├── src/              # React application source code
-├── public/           # Static assets copied to the build output
-├── scripts/          # npm installation helper and its tests
-├── dist/             # Committed production build, embedded by Orleans.Dashboard
-├── screenshots/      # Dashboard screenshots for documentation
-├── tests/            # Playwright navigation tests
-├── index.html        # HTML template
-├── package.json      # npm dependencies and scripts
-├── vite.config.ts    # Vite build configuration
-└── tsconfig.json     # TypeScript configuration
+├── src/              # React 应用程序源代码
+├── public/           # 复制到构建输出目录的静态资源
+├── scripts/          # npm 安装辅助脚本及其测试
+├── dist/             # 已提交到仓库的生产构建产物，由 Orleans.Dashboard 嵌入
+├── screenshots/      # 文档使用的仪表板截图
+├── tests/            # Playwright 导航测试
+├── index.html        # HTML 模板
+├── package.json      # npm 依赖和脚本
+├── vite.config.ts    # Vite 构建配置
+└── tsconfig.json     # TypeScript 配置
 ```
 
 <a id="development"></a>

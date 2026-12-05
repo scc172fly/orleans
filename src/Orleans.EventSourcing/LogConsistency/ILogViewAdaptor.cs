@@ -67,7 +67,7 @@ namespace Orleans.EventSourcing
         /// </summary>
         /// <param name="fromVersion">起始位置。</param>
         /// <param name="toVersion">结束位置。</param>
-        /// <returns>a </returns>
+        /// <returns>表示异步检索操作的任务，其结果为日志条目列表。</returns>
         Task<IReadOnlyList<TLogEntry>> RetrieveLogSegment(int fromVersion, int toVersion);
 
     }

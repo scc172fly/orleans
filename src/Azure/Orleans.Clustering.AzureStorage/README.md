@@ -51,7 +51,7 @@ var builder = Host.CreateApplicationBuilder(args)
             .UseAzureStorageClustering(options =>
             {
                 options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
-                options.TableName = "OrleansClustering"; // Optional: defaults to "OrleansClustering"
+                options.TableName = "OrleansClustering"; // 可选，默认值为 "OrleansClustering"
             });
     });
 
@@ -97,7 +97,7 @@ var clientBuilder = Host.CreateApplicationBuilder(args)
             .UseAzureStorageClustering(options =>
             {
                 options.ConnectionString = "YOUR_AZURE_STORAGE_CONNECTION_STRING";
-                options.TableName = "OrleansClustering"; // Optional: defaults to "OrleansClustering"
+                options.TableName = "OrleansClustering"; // 可选，默认值为 "OrleansClustering"
             });
     });
 

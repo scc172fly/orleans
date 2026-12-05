@@ -48,7 +48,7 @@ builder.UseOrleans(siloBuilder =>
         // 配置 ADO.NET 作为提醒存储
         .UseAdoNetReminderService(options =>
         {
-            options.Invariant = "Microsoft.Data.SqlClient";  // For SQL Server
+            options.Invariant = "Microsoft.Data.SqlClient";  // 适用于 SQL Server
             options.ConnectionString = "Server=localhost;Database=OrleansReminders;User ID=orleans;******;";
         });
 });
@@ -94,8 +94,8 @@ public class ReminderGrain : Grain, IReminderGrain, IRemindable
         // 注册持久化提醒
         await RegisterOrUpdateReminder(
             reminderName,
-            TimeSpan.FromMinutes(2),  // Time to delay before the first tick (must be > 1 minute)
-            TimeSpan.FromMinutes(5)); // Period of the reminder (must be > 1 minute)
+            TimeSpan.FromMinutes(2),  // 首次触发前的延迟（必须大于 1 分钟）
+            TimeSpan.FromMinutes(5)); // 提醒的触发间隔（必须大于 1 分钟）
     }
 
     public async Task StopReminder()

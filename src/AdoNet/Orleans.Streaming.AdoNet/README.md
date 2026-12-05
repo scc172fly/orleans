@@ -47,7 +47,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 name: "AdoNetStreamProvider",
                 configureOptions: options =>
                 {
-                    options.Invariant = "Microsoft.Data.SqlClient";  // For SQL Server
+                    options.Invariant = "Microsoft.Data.SqlClient";  // 适用于 SQL Server
                     options.ConnectionString = "Server=localhost;Database=OrleansStreaming;User ID=orleans;******;";
                 });
     });

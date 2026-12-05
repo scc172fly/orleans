@@ -286,7 +286,7 @@ await tasks.SignalAsync(workflowId, Shipped, shipment);
 var result = await tasks.TrySignalAsync(PlaceOrderTaskId(orderId), Shipped, shipment);
 if (result is DurableSignalResult.Conflict or DurableSignalResult.TaskCompleted)
 {
-    return false; // Already shipped, or the order finished.
+    return false; // 订单已发货或已结束。
 }
 ```
 - 等待会将其执行实例的逻辑时间推进到信号被记录的时刻。使用

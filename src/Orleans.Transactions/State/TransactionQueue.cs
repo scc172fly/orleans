@@ -139,7 +139,7 @@ namespace Orleans.Transactions.State
 
                             // 优化：如果依赖关系已隐含确定，则可以立即继续。
                             bool behindRemoteEntryBySameTM = false;
-                            /* disabled - jbragg - TODO - revisit
+                            /* 已禁用 - jbragg - TODO - 待重新评估
                             commitQueue.Count >= 2
                             && commitQueue[commitQueue.Count - 2] is TransactionRecord<TState> rce
                             && rce.Role == CommitRole.RemoteCommit

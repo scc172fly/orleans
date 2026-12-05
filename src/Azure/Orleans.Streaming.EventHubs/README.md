@@ -39,7 +39,7 @@ var builder = Host.CreateApplicationBuilder(args)
                     configurator.ConfigureEventHub(builder => builder.Configure(options => 
                     {
                         options.ConnectionString = "YOUR_EVENT_HUB_CONNECTION_STRING";
-                        options.ConsumerGroup = "YOUR_CONSUMER_GROUP"; // Default is "$Default"
+                        options.ConsumerGroup = "YOUR_CONSUMER_GROUP"; // 默认值为 "$Default"
                         options.Path = "YOUR_EVENT_HUB_NAME";
                     }));
                     

@@ -43,7 +43,7 @@ var builder = Host.CreateApplicationBuilder(args)
                 name: "AdoNetStore",
                 configureOptions: options =>
                 {
-                    options.Invariant = "Microsoft.Data.SqlClient";  // Or other providers like "MySql.Data.MySqlClient", "Npgsql", etc.
+                    options.Invariant = "Microsoft.Data.SqlClient";  // 也可使用其他提供程序，例如 "MySql.Data.MySqlClient" 或 "Npgsql"。
                     options.ConnectionString = "Server=localhost;Database=OrleansStorage;User Id=myUsername;******;";
                     // 可选：配置自定义查询
                 });

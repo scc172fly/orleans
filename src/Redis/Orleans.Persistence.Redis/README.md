@@ -36,8 +36,8 @@ var builder = Host.CreateApplicationBuilder(args)
                 {
                     options.ConnectionString = "localhost:6379";
                     options.Database = 0;
-                    options.UseJson = true; // Serializes grain state as JSON
-                    options.KeyPrefix = "grain-"; // Optional prefix for Redis keys
+                    options.UseJson = true; // 将 Grain 状态序列化为 JSON
+                    options.KeyPrefix = "grain-"; // Redis 键的可选前缀
                 });
     });
 

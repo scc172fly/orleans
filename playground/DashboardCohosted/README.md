@@ -103,7 +103,7 @@ app.MapOrleansDashboard().RequireAuthorization();
 ```csharp
 siloBuilder.AddDashboard(options =>
 {
-    options.CounterUpdateIntervalMs = 2000; // Update every 2 seconds
+    options.CounterUpdateIntervalMs = 2000; // 每 2 秒更新一次
 });
 ```
 

@@ -298,7 +298,7 @@ public class RecordSerializationTests
 
         private void OnSetBar(string bar)
         {
-            // Ignore
+            // 忽略传入值
             _ = bar;
         }
     }

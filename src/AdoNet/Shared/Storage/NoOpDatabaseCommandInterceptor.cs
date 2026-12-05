@@ -27,7 +27,7 @@ namespace Orleans.Tests.SqlUtils
 
         public void Intercept(IDbCommand command)
         {
-            //NOP
+            // 不执行任何操作
         }
     }
 }

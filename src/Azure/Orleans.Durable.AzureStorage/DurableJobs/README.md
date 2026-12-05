@@ -270,7 +270,7 @@ public class EmailGrain : Grain, IEmailGrain, IDurableJobHandler
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to send email to {EmailAddress}", emailAddress);
-            throw; // Let the retry policy handle it
+            throw; // 交由重试策略处理
         }
     }
 }
