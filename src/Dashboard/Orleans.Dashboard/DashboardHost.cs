@@ -124,7 +124,7 @@ internal sealed partial class DashboardHost(
         }
         catch
         {
-            /* NOOP */
+            /* 不执行任何操作 */
         }
     }
 
@@ -147,7 +147,7 @@ internal sealed partial class DashboardHost(
         }
         catch
         {
-            /* NOOP */
+            /* 不执行任何操作 */
         }
 
         return "1.0.0.0";
