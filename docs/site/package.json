@@ -11,6 +11,7 @@
     "dev": "npm run prepare:docs && astro dev",
     "preview": "astro preview",
     "prepare:docs": "node scripts/prepare-docs.mjs",
+    "prepare:offline": "python -X utf8 scripts/prepare-offline.py",
     "audit:projects": "node scripts/audit-projects.mjs",
     "audit:sources": "node scripts/audit-sources.mjs",
     "audit:snippets": "pwsh src/content/docs/validate-snippets.ps1 -PolicyOnly",

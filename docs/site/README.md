@@ -23,6 +23,8 @@ npm run build
 npm run preview
 ```
 
+如果需要通过文件路径直接打开文档，先完成构建，再运行 `npm run prepare:offline`，然后打开 `dist/index.html`。此命令会将当前 `dist` 转换为本地文件浏览版本，并生成包含文档和 API 页面的搜索索引。重新运行构建会覆盖该版本。
+
 生产构建发布 `/llms.txt`、`/llms-small.txt` 和 `/llms-full.txt`。每个文档页面还提供一个经过渲染的 Markdown 配套页面，
 其 URL 为原页面 URL 加 `.md` 后缀。这些配套页面与 Starlight 使用同一批预处理后的内容集合条目，
 因此已处理包含文件、代码指令、xref 以及 DocFX 转换。

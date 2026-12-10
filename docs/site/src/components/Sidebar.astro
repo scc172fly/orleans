@@ -1,0 +1,15 @@
+---
+import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+---
+
+<div class="mobile-theme md:sl-hidden">
+  <ThemeSelect />
+</div>
+<DefaultSidebar />
+
+<style>
+  .mobile-theme {
+    padding: 0.75rem 1rem;
+  }
+</style>

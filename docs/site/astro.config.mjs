@@ -36,7 +36,9 @@ export default defineConfig({
         themes: ['dark-plus', 'light-plus'],
       },
       components: {
+        Header: './src/components/Header.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
+        Sidebar: './src/components/Sidebar.astro',
       },
       editLink: {
         baseUrl: 'https://github.com/scc172fly/orleans/edit/main/docs/site/',

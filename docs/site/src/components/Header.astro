@@ -1,0 +1,25 @@
+---
+import DefaultHeader from '@astrojs/starlight/components/Header.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="header-container">
+  <div class="header-content"><DefaultHeader /></div>
+  {!hasSidebar && <div class="mobile-home-theme md:sl-hidden"><ThemeSelect /></div>}
+</div>
+
+<style>
+  .header-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+  }
+
+  .header-content {
+    flex: 1;
+    min-width: 0;
+  }
+</style>
